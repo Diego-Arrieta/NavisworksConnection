@@ -1,11 +1,9 @@
 #nullable enable
-using Autodesk.DesignScript.Runtime;
 using NavisworksConnection.Contract;
 
 namespace NavisworksConnection.Client
 {
     /// <summary>One selection set (or folder) stored in the Navisworks document.</summary>
-    [IsVisibleInDynamoLibrary(false)]
     public sealed class SelectionSetInfo
     {
         internal SelectionSetInfo(string name, string kind)
@@ -33,7 +31,6 @@ namespace NavisworksConnection.Client
     }
 
     /// <summary>Result of creating or updating a selection set.</summary>
-    [IsVisibleInDynamoLibrary(false)]
     public sealed class SelectionSetResult
     {
         internal SelectionSetResult(string name, int itemCount, string action)

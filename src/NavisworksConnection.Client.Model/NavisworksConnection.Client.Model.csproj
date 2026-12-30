@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <RootNamespace>NavisworksConnection.Client</RootNamespace>
+    <AssemblyName>NavisworksConnection.Client.Model</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>Shared types (session handle, model item reference, property and selection set items) used by the Navisworks Connection ZeroTouch nodes. Kept outside the node library assembly so Dynamo does not list them as nodes.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="NavisworksConnection.Client" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NavisworksConnection.Client.Core\NavisworksConnection.Client.Core.csproj" />
+    <ProjectReference Include="..\NavisworksConnection.Contract\NavisworksConnection.Contract.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -9,7 +9,7 @@ namespace NavisworksConnection.Client.SelectionSets
     public static class SelectionSets
     {
         /// <summary>
-        /// Creates a selection set with the given items, or replaces the contents of an existing
+        /// Creates a Navisworks selection set with the given items, or replaces the contents of an existing
         /// set with the same name (upsert): re-running the graph never duplicates sets. The result
         /// reports whether the set was <c>Created</c> or <c>Updated</c>.
         /// </summary>
@@ -37,7 +37,7 @@ namespace NavisworksConnection.Client.SelectionSets
         }
 
         /// <summary>
-        /// Lists the selection sets, search sets and folders stored in the document, in the order
+        /// Lists the Navisworks selection sets, search sets and folders stored in the document, in the order
         /// shown in the Sets panel.
         /// </summary>
         /// <param name="session">Navisworks session from Session.Connect.</param>

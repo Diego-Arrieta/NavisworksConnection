@@ -24,8 +24,20 @@ How the library layout is produced:
   node namespace to the root category `Navisworks`; Dynamo groups nodes by category and then by class
   name, so the folders (Session, Document, …) come from the node class names.
 - Shared types (`NavisSession`, `ModelItemRef`, `PropertyItem`, `SelectionSetInfo`, `SelectionSetResult`)
-  are marked `[IsVisibleInDynamoLibrary(false)]` so they do not appear as nodes in the library.
+  live in `NavisworksConnection.Client.Model.dll`, which is **not** a node library: Dynamo only lists
+  the public types of node-library assemblies, so they never appear as nodes.
 - On the canvas, nodes keep the `Class.Method` title (`Document.Info`, `SelectionSets.Create`, …).
+
+### How to find the nodes in Dynamo
+
+- **Library panel:** scroll down to **Add-ons → Navisworks** (the Add-ons section sits at the end of the
+  category list, after the built-in categories). Expand it to see the folders Session, Document,
+  Selection, FindItems, Properties and SelectionSets.
+- **Search box:** type a node name, for example `Session.Connect`, `Document.Info`, `FindItems`,
+  `Properties.Get` or `SelectionSets.Create`. Searching the product name `Navisworks` also finds every
+  node (each node description mentions Navisworks); searching a package/folder name alone does not.
+- **Sample graph:** open `samples\F1_Connect_And_Info.dyn` — it already wires `Session.Connect`,
+  `Document.Info`, `Selection.Current` and `SelectionSets.List`.
 
 **Status: F1 (spike) complete and verified against Navisworks Manage 2026.3.** See
 [Roadmap](#roadmap) for the remaining phases.
@@ -73,7 +85,8 @@ Dynamo host (net48 / net8 / net10)          Navisworks 2026 (net48)
 |---|---|
 | `src/NavisworksConnection.Contract` | netstandard2.0: wire protocol, DTOs, operation ids, framing (no dependencies) |
 | `src/NavisworksConnection.Client.Core` | netstandard2.0: pipe transport, session discovery, typed calls |
-| `src/NavisworksConnection.Client` | netstandard2.0: ZeroTouch Dynamo nodes (one assembly for Dynamo 2.x, 3.x and 4.x) |
+| `src/NavisworksConnection.Client.Model` | netstandard2.0: shared types used by the nodes (NavisSession, ModelItemRef, PropertyItem, SelectionSetInfo/Result); not a node library |
+| `src/NavisworksConnection.Client` | netstandard2.0: ZeroTouch Dynamo nodes (one assembly for Dynamo 2.x, 3.x and 4.x; only node classes) |
 | `src/NavisworksConnection.Plugin` | net48: Navisworks add-in (pipe server, UI-thread dispatcher, operations, dock pane) |
 | `tests/NavisworksConnection.Tests` | xUnit: framing, client against a fake pipe server, node usability architecture tests |
 | `package/pkg.json` | Dynamo package manifest |

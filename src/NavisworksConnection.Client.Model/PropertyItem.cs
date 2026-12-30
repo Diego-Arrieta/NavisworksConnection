@@ -1,11 +1,9 @@
 #nullable enable
-using Autodesk.DesignScript.Runtime;
 using NavisworksConnection.Contract;
 
 namespace NavisworksConnection.Client
 {
     /// <summary>One property of a Navisworks item, flattened from the category/property hierarchy.</summary>
-    [IsVisibleInDynamoLibrary(false)]
     public sealed class PropertyItem
     {
         internal PropertyItem(string category, string categoryInternal, string property, string propertyInternal, string value)

@@ -1,7 +1,6 @@
 #nullable enable
 using System;
 using System.Collections.Generic;
-using Autodesk.DesignScript.Runtime;
 using NavisworksConnection.Contract;
 
 namespace NavisworksConnection.Client
@@ -10,7 +9,6 @@ namespace NavisworksConnection.Client
     /// Reference to an item of the Navisworks model tree. It carries the item's index path and
     /// human-readable metadata; the Navisworks plugin resolves it against the active document.
     /// </summary>
-    [IsVisibleInDynamoLibrary(false)]
     public sealed class ModelItemRef
     {
         internal ModelItemRef(int[] path, string displayName, string className, string classDisplayName, string instanceGuid)

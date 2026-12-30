@@ -12,7 +12,7 @@ namespace NavisworksConnection.Client.FindItems
     public static class FindItems
     {
         /// <summary>
-        /// Finds all items whose property equals the given value. <paramref name="category"/> and
+        /// Finds Navisworks items whose property equals the given value. <paramref name="category"/> and
         /// <paramref name="property"/> are the names shown in the Properties panel (for example
         /// category <c>Item</c>, property <c>Name</c>); internal Navisworks names are also accepted
         /// as a fallback. String comparison ignores case by default.

@@ -4,6 +4,7 @@
     "projects": [
       "src\\NavisworksConnection.Contract\\NavisworksConnection.Contract.csproj",
       "src\\NavisworksConnection.Client.Core\\NavisworksConnection.Client.Core.csproj",
+      "src\\NavisworksConnection.Client.Model\\NavisworksConnection.Client.Model.csproj",
       "src\\NavisworksConnection.Client\\NavisworksConnection.Client.csproj",
       "tests\\NavisworksConnection.Tests\\NavisworksConnection.Tests.csproj"
     ]

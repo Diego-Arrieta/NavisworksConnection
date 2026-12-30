@@ -18,7 +18,11 @@ local named pipe (see `README.md`).
   by category and then by class name, so the folders come from the class names (do not map to dotted
   `Navisworks.<Area>` categories: the name would appear twice). Shared types (NavisSession,
   ModelItemRef, PropertyItem, SelectionSetInfo/Result) stay in the root namespace and are marked
-  `[IsVisibleInDynamoLibrary(false)]` (DynamoServices is a compile-only PackageReference; never ship it).
+  live in `src/NavisworksConnection.Client.Model` (assembly `NavisworksConnection.Client.Model`,
+  namespace unchanged, NOT listed in pkg.json `node_libraries`): Dynamo lists every public type of a
+  node-library assembly as a library entry, so the node library assembly must contain only node
+  classes (guarded by `UsabilityTests.SharedTypes_LiveOutsideTheNodeLibraryAssembly`). Every node
+  summary must mention "Navisworks" (searchability, guarded by `EveryNode_HasDocumentation`).
 - `src/NavisworksConnection.Plugin` — net48 x64 Navisworks add-in (API v23 = Navisworks 2026). References
   Navisworks DLLs from `$(NavisworksDir)` with `Private=false`; never commit or copy them.
 - `tests/NavisworksConnection.Tests` — net10.0 xUnit.

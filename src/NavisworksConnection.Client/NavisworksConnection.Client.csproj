@@ -11,13 +11,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\NavisworksConnection.Client.Core\NavisworksConnection.Client.Core.csproj" />
+    <ProjectReference Include="..\NavisworksConnection.Client.Model\NavisworksConnection.Client.Model.csproj" />
     <ProjectReference Include="..\NavisworksConnection.Contract\NavisworksConnection.Contract.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <!-- Compile-time only: provides [IsVisibleInDynamoLibrary(false)] to hide shared types from the library.
-         The DynamoServices assembly is always supplied by the Dynamo host; never ship or copy it. -->
-    <PackageReference Include="DynamoVisualProgramming.DynamoServices" Version="2.19.5.8116" ExcludeAssets="runtime" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>
@@ -37,6 +32,8 @@
       <PackageBinary Include="$(OutputPath)NavisworksConnection.Client.xml" />
       <PackageBinary Include="$(OutputPath)NavisworksConnection.Client.Core.dll" />
       <PackageBinary Include="$(OutputPath)NavisworksConnection.Client.Core.xml" />
+      <PackageBinary Include="$(OutputPath)NavisworksConnection.Client.Model.dll" />
+      <PackageBinary Include="$(OutputPath)NavisworksConnection.Client.Model.xml" />
       <PackageBinary Include="$(OutputPath)NavisworksConnection.Contract.dll" />
       <PackageBinary Include="$(OutputPath)NavisworksConnection.Contract.xml" />
     </ItemGroup>

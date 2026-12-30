@@ -36,9 +36,14 @@
   (Session, Document, …) come from the class names. Mapping to `Navisworks.<Area>` produced a
   duplicated name (SelectionSets > SelectionSets); mapping the root namespace created a second
   `NavisworksConnection > Client` tree.
-- Shared types (NavisSession, ModelItemRef, PropertyItem, SelectionSetInfo/Result) stay in the root
-  namespace and are marked `[IsVisibleInDynamoLibrary(false)]`; `DynamoVisualProgramming.DynamoServices`
-  2.19.5 is a compile-only PackageReference (`ExcludeAssets="runtime"`, never copied/shipped).
+- Shared types (NavisSession, ModelItemRef, PropertyItem, SelectionSetInfo/Result) live in the separate
+  assembly `NavisworksConnection.Client.Model` (namespace `NavisworksConnection.Client` unchanged,
+  `InternalsVisibleTo("NavisworksConnection.Client")`, not in `node_libraries`): Dynamo lists every
+  public type of a node-library assembly in the library, and `[IsVisibleInDynamoLibrary(false)]` on a
+  class did NOT hide those entries in Dynamo 3.7 (tried with DynamoServices 2.19.5 compile-only; removed).
+  Keeping the node library assembly with only node classes hides them for good.
+- Node search matches node names and descriptions, not the package name: every node summary mentions
+  "Navisworks" (test-enforced); README has a "How to find the nodes in Dynamo" section.
 - Library icons come from satellite assemblies `{Assembly}.customization.dll` next to the DLL (not used yet).
 - DynamoNTS has the same latent issue: its `*_DynamoCustomization.xml` is only in `extra\`.
 

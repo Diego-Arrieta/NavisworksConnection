@@ -9,7 +9,7 @@ namespace NavisworksConnection.Client.Properties
     public static class Properties
     {
         /// <summary>
-        /// Returns every property of an item, flattened as a list of readable
+        /// Returns every Navisworks property of an item, flattened as a list of readable
         /// <c>Category.Property = Value</c> entries. Each entry also exposes the internal category
         /// and property names, which are stable across UI languages.
         /// </summary>

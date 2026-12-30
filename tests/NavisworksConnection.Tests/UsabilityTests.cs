@@ -18,7 +18,7 @@ namespace NavisworksConnection.Tests
     /// </summary>
     public sealed class UsabilityTests
     {
-        private static readonly Assembly ClientAssembly = typeof(NavisSession).Assembly;
+        private static readonly Assembly ClientAssembly = typeof(NavisworksConnection.Client.Session.Session).Assembly;
 
         private static readonly XDocument ClientDocs = XDocument.Load(
             Path.Combine(AppContext.BaseDirectory, "NavisworksConnection.Client.xml"));
@@ -57,6 +57,7 @@ namespace NavisworksConnection.Tests
 
                 Assert.True(member != null, "Missing XML documentation for " + id);
                 Assert.False(string.IsNullOrWhiteSpace((string?)member!.Element("summary")), "Empty summary for " + id);
+                Assert.Contains("Navisworks", member.Element("summary")!.Value);
 
                 XElement? returns = member.Element("returns");
                 Assert.True(returns != null, "Missing <returns> for " + id);
@@ -151,8 +152,11 @@ namespace NavisworksConnection.Tests
         }
 
         [Fact]
-        public void SharedTypes_AreHiddenFromDynamoLibrary()
+        public void SharedTypes_LiveOutsideTheNodeLibraryAssembly()
         {
+            // Dynamo lists every public type of a node library assembly in the library browser.
+            // Shared types are kept in NavisworksConnection.Client.Model (not in node_libraries) so
+            // they never show up as nodes; the node library assembly must only contain node classes.
             Type[] shared =
             {
                 typeof(NavisSession),
@@ -164,10 +168,15 @@ namespace NavisworksConnection.Tests
 
             foreach (Type type in shared)
             {
-                var attribute = type.GetCustomAttribute<Autodesk.DesignScript.Runtime.IsVisibleInDynamoLibraryAttribute>();
-                Assert.True(attribute != null, type.Name + " must be marked [IsVisibleInDynamoLibrary(false)].");
-                Assert.False(attribute!.Visible, type.Name + " should be hidden from the Dynamo library.");
+                Assert.NotSame(ClientAssembly, type.Assembly);
+                Assert.Equal("NavisworksConnection.Client.Model", type.Assembly.GetName().Name);
             }
+
+            string[] nonNodeTypes = ClientAssembly.GetExportedTypes()
+                .Where(t => !ExportedNodes().Any(m => m.DeclaringType == t))
+                .Select(t => t.FullName!)
+                .ToArray();
+            Assert.Empty(nonNodeTypes);
         }
 
         [Fact]

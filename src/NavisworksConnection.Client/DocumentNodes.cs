@@ -9,7 +9,7 @@ namespace NavisworksConnection.Client.Document
     public static class Document
     {
         /// <summary>
-        /// Reads information about the active document: title, file name, document units, number
+        /// Reads information about the active Navisworks document: title, file name, document units, number
         /// of appended models and their file names. The <c>Stamp</c> value identifies the document
         /// state: when it changes, references from a previous run are no longer valid.
         /// </summary>
