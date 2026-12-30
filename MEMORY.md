@@ -37,3 +37,7 @@
 - Shell-launched Roamer.exe dies when the launching shell command ends: keep launch + checks in
   one script, or use a persistent session.
 - `ConnectionRuntime.EnsureStarted` must tolerate a null/not-ready `Application.ActiveDocument`.
+- MSI: WiX 4.0.5 (v7 requires the OSMF EULA), pinned in `dotnet-tools.json`; per-user package
+  (`Scope="perUser"`) installs into `AppDataFolder\Autodesk\ApplicationPlugins\NavisworksConnection.bundle`.
+  Verified: msiexec /i (exit 0), files placed, uninstall removes them, reinstall + live Dynamo run OK.
+  Build: `dotnet tool run wix -- build installer\NavisworksConnection.Addin.wxs -arch x64 -d Version=0.1.0 -d BundleDir=<staged bundle> -o <msi>`.

@@ -1,0 +1,42 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <!--
+    Per-user MSI for the Navisworks Connection add-in.
+    Installs the Navisworks 2026 bundle into %AppData%\Autodesk\ApplicationPlugins\NavisworksConnection.bundle.
+    Built by scripts\Package-Release.ps1 with the local wix tool (see dotnet-tools.json).
+  -->
+  <Package Name="Navisworks Connection Add-in"
+           Manufacturer="Navisworks Connection"
+           Version="$(var.Version)"
+           UpgradeCode="6E2F1B3A-9C4D-4E7B-8A1F-2D5C7E9B3A64"
+           Scope="perUser"
+           Compressed="yes">
+    <SummaryInformation Description="Navisworks Connection add-in for Autodesk Navisworks Manage/Simulate 2026" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of the Navisworks Connection Add-in is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <StandardDirectory Id="AppDataFolder">
+      <Directory Id="AUTODESKDIR" Name="Autodesk">
+        <Directory Id="APPLICATIONPLUGINSDIR" Name="ApplicationPlugins">
+          <Directory Id="BUNDLEDIR" Name="NavisworksConnection.bundle">
+            <Component Id="BundleManifest" Guid="B1C7D9E2-3F4A-4B6C-9D8E-1A2B3C4D5E60">
+              <File Id="PackageContentsXml" Source="$(var.BundleDir)\PackageContents.xml" KeyPath="yes" />
+            </Component>
+            <Directory Id="CONTENTSDIR" Name="Contents">
+              <Directory Id="CONTENTS2026DIR" Name="2026">
+                <Component Id="PluginBinaries" Guid="C2D8EAF3-4A5B-4C7D-8E9F-2B3C4D5E6F71">
+                  <File Id="PluginDll" Source="$(var.BundleDir)\Contents\2026\NavisworksConnection.Plugin.dll" KeyPath="yes" />
+                  <File Id="ContractDll" Source="$(var.BundleDir)\Contents\2026\NavisworksConnection.Contract.dll" />
+                </Component>
+              </Directory>
+            </Directory>
+          </Directory>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="Navisworks Connection Add-in" Level="1">
+      <ComponentRef Id="BundleManifest" />
+      <ComponentRef Id="PluginBinaries" />
+    </Feature>
+  </Package>
+</Wix>

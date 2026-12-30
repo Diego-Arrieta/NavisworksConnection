@@ -15,6 +15,9 @@ local named pipe (see `README.md`).
 - `src/NavisworksConnection.Plugin` — net48 x64 Navisworks add-in (API v23 = Navisworks 2026). References
   Navisworks DLLs from `$(NavisworksDir)` with `Private=false`; never commit or copy them.
 - `tests/NavisworksConnection.Tests` — net10.0 xUnit.
+- `installer/NavisworksConnection.Addin.wxs` — WiX 4 source of the per-user add-in MSI (`wix` pinned in `dotnet-tools.json`).
+- `scripts/Package-Release.ps1` — builds, stages and produces the release artifacts in `artifacts\`:
+  Dynamo package ZIP, add-in bundle ZIP and add-in MSI.
 
 ## Conventions
 

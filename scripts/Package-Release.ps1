@@ -1,17 +1,21 @@
 <#
 .SYNOPSIS
-    Builds NavisworksConnection in Release mode and creates the release ZIPs:
-      artifacts\NavisworksConnection-v<Version>.zip   Dynamo package (unzip into a Dynamo packages folder)
+    Builds NavisworksConnection in Release mode and creates the release artifacts:
+      artifacts\NavisworksConnection-v<Version>.zip        Dynamo package (unzip into a Dynamo packages folder)
       artifacts\NavisworksConnection-Addin-v<Version>.zip  Navisworks 2026 add-in bundle (unzip into ApplicationPlugins)
+      artifacts\NavisworksConnection-Addin-v<Version>.msi  Navisworks 2026 add-in installer (per-user, WiX tool)
 .PARAMETER Version
-    Version string embedded in the ZIP filenames. Default: 0.1.0.
+    Version string embedded in the artifact filenames. Default: 0.1.0.
 .PARAMETER SkipBuild
     Skip dotnet build and package the existing build output.
+.PARAMETER SkipInstaller
+    Skip the MSI installer (the ZIPs are still created).
 #>
 [CmdletBinding()]
 param(
     [string]$Version = "0.1.0",
-    [switch]$SkipBuild
+    [switch]$SkipBuild,
+    [switch]$SkipInstaller
 )
 
 $ErrorActionPreference = "Stop"
@@ -23,6 +27,7 @@ $pluginOut = Join-Path $repoRoot "src\NavisworksConnection.Plugin\bin\Release\ne
 $bundleDir = Join-Path $artifactRoot "NavisworksConnection.bundle"
 $packageZip = Join-Path $artifactRoot "NavisworksConnection-v$Version.zip"
 $addinZip = Join-Path $artifactRoot "NavisworksConnection-Addin-v$Version.zip"
+$addinMsi = Join-Path $artifactRoot "NavisworksConnection-Addin-v$Version.msi"
 
 if (-not $SkipBuild) {
     Write-Host "Building NavisworksConnection client + tests (Release)..." -ForegroundColor Cyan
@@ -87,4 +92,24 @@ Copy-Item (Join-Path $pluginOut "NavisworksConnection.Contract.dll") $bundleBin 
 New-ZipFromFolder -zipPath $addinZip -sourceFolder $bundleDir -entryRoot "NavisworksConnection.bundle"
 
 Write-Host "Created Dynamo package: $packageZip" -ForegroundColor Green
-Write-Host "Created Navisworks add-in: $addinZip" -ForegroundColor Green
+Write-Host "Created Navisworks add-in ZIP: $addinZip" -ForegroundColor Green
+
+# 3) Navisworks add-in MSI (per-user installer built with the WiX tool pinned in dotnet-tools.json).
+if (-not $SkipInstaller) {
+    Write-Host "Building Navisworks add-in MSI (WiX)..." -ForegroundColor Cyan
+    Push-Location $repoRoot
+    try {
+        & dotnet tool restore | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw "dotnet tool restore failed with exit code $LASTEXITCODE." }
+
+        if (Test-Path $addinMsi) { Remove-Item -Path $addinMsi -Force }
+        & dotnet tool run wix -- build (Join-Path $repoRoot "installer\NavisworksConnection.Addin.wxs") -arch x64 `
+            -d "Version=$Version" -d "BundleDir=$bundleDir" -o $addinMsi
+        if ($LASTEXITCODE -ne 0) { throw "WiX MSI build failed with exit code $LASTEXITCODE." }
+    }
+    finally {
+        Pop-Location
+    }
+
+    Write-Host "Created Navisworks add-in MSI: $addinMsi" -ForegroundColor Green
+}
