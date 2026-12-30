@@ -5,7 +5,7 @@
       artifacts\NavisworksConnection-Addin-v<Version>.zip  Navisworks 2026 add-in bundle (unzip into ApplicationPlugins)
       artifacts\NavisworksConnection-Addin-v<Version>.msi  Navisworks 2026 add-in installer (per-user, WiX tool)
 .PARAMETER Version
-    Version string embedded in the artifact filenames. Default: 0.1.0.
+    Version string embedded in the artifact filenames. Default: 0.1.1.
 .PARAMETER SkipBuild
     Skip dotnet build and package the existing build output.
 .PARAMETER SkipInstaller
@@ -13,7 +13,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Version = "0.1.0",
+    [string]$Version = "0.1.1",
     [switch]$SkipBuild,
     [switch]$SkipInstaller
 )

@@ -28,7 +28,7 @@ namespace NavisworksConnection.Tests
                 PipeName = server.PipeName,
                 Token = server.Token,
                 Pid = Environment.ProcessId,
-                PluginVersion = "0.1.0",
+                PluginVersion = "0.1.1",
                 ApiVersion = "23.3.0.0",
                 StartedUtc = "2026-12-30T00:00:00.0000000Z",
                 DocumentTitle = title,
@@ -50,7 +50,7 @@ namespace NavisworksConnection.Tests
                     case Operations.SessionPing:
                         return FakeConnectionServer.Ok(request.Id, new SessionInfoDto
                         {
-                            PluginVersion = "0.1.0",
+                            PluginVersion = "0.1.1",
                             ApiVersion = "23.3.0.0",
                             Pid = 4242,
                             HasDocument = true,

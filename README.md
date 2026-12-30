@@ -42,16 +42,16 @@ How the library layout is produced:
 **Status: F1 (spike) complete and verified against Navisworks Manage 2026.3.** See
 [Roadmap](#roadmap) for the remaining phases.
 
-## Quick install (v0.1.0 release ZIPs)
+## Quick install (v0.1.1 release ZIPs)
 
 Download the artifacts from the [Releases](https://github.com/Diego-Arrieta/NavisworksConnection/releases) page:
 
-1. **Dynamo package — `NavisworksConnection-v0.1.0.zip`**
+1. **Dynamo package — `NavisworksConnection-v0.1.1.zip`**
    Unzip it so that the `Navisworks` folder sits directly inside your Dynamo `packages`
    folder (`%AppData%\Dynamo\Dynamo Core\<version>\packages`, `...\Dynamo Revit\<version>\packages`,
    or `%AppData%\Autodesk\C3D <year>\Dynamo\<version>\packages`), or use Dynamo →
    **Packages → Install from file…**.
-2. **Navisworks add-in — `NavisworksConnection-Addin-v0.1.0.msi` (recommended) or `NavisworksConnection-Addin-v0.1.0.zip`**
+2. **Navisworks add-in — `NavisworksConnection-Addin-v0.1.1.msi` (recommended) or `NavisworksConnection-Addin-v0.1.1.zip`**
    - **MSI:** double-click it. It is a per-user install (no administrator rights) and installs the
      bundle into `%AppData%\Autodesk\ApplicationPlugins\NavisworksConnection.bundle`. Uninstall from
      Windows Settings → Apps (**Navisworks Connection Add-in**).
@@ -225,7 +225,7 @@ regenerates the `.dyn` file.
 - `Properties.Get`: 32 properties with internal names.
 - `SelectionSets.Create` twice: `Created` then `Updated` (no duplicates); `SelectionSets.List`
   shows the set.
-- **Dynamo 3.7.0.11575 (DynamoCoreRuntime 3.7.0, `DynamoCLI.exe`)**: package `Navisworks 0.1.0`
+- **Dynamo 3.7.0.11575 (DynamoCoreRuntime 3.7.0, `DynamoCLI.exe`)**: package `Navisworks 0.1.1`
   loaded from `packages\Navisworks` (library root `Navisworks` with folders Session, Document,
   Selection, FindItems, Properties, SelectionSets), and `samples\F1_Connect_And_Info.dyn` evaluated
   against the live Navisworks session: `Session.Connect` → `Navisworks: gatehouse_pub.nwd`,

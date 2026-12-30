@@ -2,7 +2,7 @@
   "license": "MIT",
   "file_hash": null,
   "name": "Navisworks",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Dynamo nodes for Autodesk Navisworks 2026: read the model tree and properties, find items and create selection sets through the Navisworks Connection add-in.",
   "group": "",
   "keywords": [
