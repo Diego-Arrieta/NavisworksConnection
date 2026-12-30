@@ -110,6 +110,30 @@ For local testing copy that folder to `%AppData%\Dynamo\Dynamo Core\<version>\pa
 (or `...\Dynamo Revit\<version>\packages\`) and restart Dynamo; for distribution use
 `Packages → Install from file…` or publish it to the Package Manager.
 
+### Dynamo Sandbox (compatible version: 3.7.0)
+
+Dynamo Sandbox 3.7.0 is the same engine as Dynamo for Revit/Civil 3D 2026. Download it from
+GitHub Releases and extract the zip (it includes `DynamoSandbox.exe` and the headless
+`DynamoCLI.exe`):
+
+```text
+https://github.com/DynamoDS/Dynamo/releases/download/v3.7.0/DynamoCoreRuntime3.7.0.zip
+```
+
+Dynamo Sandbox reads packages from `%AppData%\Dynamo\Dynamo Core\3.7\packages\` (the same folder
+used by this repository's local install). Run the F1 sample graph headless while Navisworks is
+open with the bridge started:
+
+```powershell
+# Navisworks side (in another shell or started from the GUI):
+#   Roamer.exe -OpenFile "model.nwd" -ExecuteAddInPlugin "NavisBridge.Plugin.NAVB"
+DynamoCLI.exe -o samples\F1_Connect_And_Info.dyn -v verbose.xml
+```
+
+The verbose XML contains the evaluated outputs (`Session.Connect` → session, `Document.Info` →
+dictionary, `Selection.Current` → items, `SelectionSets.List` → sets). `samples\make-f1-graph.ps1`
+regenerates the `.dyn` file.
+
 ## F1 nodes
 
 | Node | What it does |
@@ -134,6 +158,11 @@ For local testing copy that folder to `%AppData%\Dynamo\Dynamo Core\<version>\pa
 - `Properties.Get`: 32 properties with internal names.
 - `SelectionSets.Create` twice: `Created` then `Updated` (no duplicates); `SelectionSets.List`
   shows the set.
+- **Dynamo 3.7.0.11575 (DynamoCoreRuntime 3.7.0, `DynamoCLI.exe`)**: package
+  `Navisworks Bridge 0.1.0` loaded, and `samples\F1_Connect_And_Info.dyn` evaluated against the
+  live Navisworks session: `Session.Connect` → `Navisworks: gatehouse_pub.nwd`, `Document.Info` →
+  dictionary with `Units: Millimeters`, `ModelCount: 1`, `Selection.Current` → selected item,
+  `SelectionSets.List` → `glass [Selection Set]`.
 
 ## Tests and CI
 

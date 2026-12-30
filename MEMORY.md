@@ -8,6 +8,9 @@
 - 18 tests pass; CI solution filter `NavisBridge.CI.slnf` builds 0 warnings; plugin builds against
   Navisworks Manage 2026.3 (API 23.3.1460.83, Newtonsoft 13.0.3 shipped with Navisworks).
 - Verified end-to-end on real Navisworks 2026.3 GUI (gatehouse_pub.nwd): see README "Verified".
+- Verified in Dynamo 3.7.0.11575 (Dynamo Sandbox 3.7.0, `DynamoCLI.exe`): package loaded from
+  `%AppData%\Dynamo\Dynamo Core\3.7\packages\Navisworks Bridge` and `samples\F1_Connect_And_Info.dyn`
+  evaluated against the live Navisworks session. Sandbox extracted at `C:\Users\User\tools\DynamoSandbox3.7`.
 
 ## Key decisions
 
