@@ -8,6 +8,28 @@ for Civil 3D.
 **Status: F1 (spike) complete and verified against Navisworks Manage 2026.3.** See
 [Roadmap](#roadmap) for the remaining phases.
 
+## Quick install (v0.1.0 release ZIPs)
+
+Download the two ZIPs from the [Releases](https://github.com/Diego-Arrieta/NavisBridge/releases) page:
+
+1. **Dynamo package — `NavisworksBridge-v0.1.0.zip`**
+   Unzip it so that the `Navisworks Bridge` folder sits directly inside your Dynamo `packages`
+   folder (`%AppData%\Dynamo\Dynamo Core\<version>\packages`, `...\Dynamo Revit\<version>\packages`,
+   or `%AppData%\Autodesk\C3D <year>\Dynamo\<version>\packages`), or use Dynamo →
+   **Packages → Install from file…**.
+2. **Navisworks add-in — `NavisBridge-Addin-v0.1.0.zip`**
+   Unzip `NavisBridge.bundle` into `%AppData%\Autodesk\ApplicationPlugins\` (per-user, no admin
+   rights) or `C:\ProgramData\Autodesk\ApplicationPlugins\` (all users).
+3. Open Navisworks 2026 with a model and start the bridge: click **NavisBridge** in the Add-ins
+   ribbon, or launch with `-ExecuteAddInPlugin "NavisBridge.Plugin.NAVB"`.
+4. Open Dynamo (3.x or 2.x), connect `Session.Connect` to the other NavisBridge nodes and run.
+
+> **Windows Tip:** if Windows flags the downloaded ZIP as coming from the internet, right-click
+> the ZIP → **Properties → Unblock** before extracting.
+
+Release ZIPs are produced by `scripts\Package-Release.ps1` (builds, stages and zips both
+artifacts into `artifacts\`).
+
 ```
 Dynamo host (net48 / net8 / net10)            Navisworks 2026 (net48)
 ┌──────────────────────────────┐   Named pipe  ┌──────────────────────────────┐
