@@ -5,8 +5,8 @@ using NavisworksConnection.Client.Core;
 namespace NavisworksConnection.Client
 {
     /// <summary>
-    /// Handle to a running Navisworks session. Created by <see cref="Session.Connect(string)"/> and
-    /// passed to every other NavisworksConnection node.
+    /// Handle to a running Navisworks session. Created by <see cref="NavisworksConnection.Client.Session.Session.Connect(string)"/>
+    /// and passed to every other Navisworks Connection node.
     /// </summary>
     public sealed class NavisSession
     {

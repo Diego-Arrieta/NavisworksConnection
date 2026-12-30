@@ -65,10 +65,10 @@ function Connect($fromPort, $toPort) {
     $script:connectors += [ordered]@{ Start = $fromPort.Id; End = $toPort.Id; Id = New-Guid32 }
 }
 
-$session = Add-FunctionNode 'NavisworksConnection.Client.Session.Connect@string' @(, @('titleFilter', 'string', $true)) @(, @('session', 'NavisSession')) 'Connects to the running Navisworks session.' -400 0 'Session.Connect'
-$info = Add-FunctionNode 'NavisworksConnection.Client.Document.Info@NavisworksConnection.Client.NavisSession' @(, @('session', 'NavisSession', $false)) @(, @('info', 'Dictionary')) 'Reads information about the active document.' -100 -60 'Document.Info'
-$selection = Add-FunctionNode 'NavisworksConnection.Client.Selection.Current@NavisworksConnection.Client.NavisSession' @(, @('session', 'NavisSession', $false)) @(, @('items', 'ModelItemRef[]')) 'Items currently selected in Navisworks.' -100 80 'Selection.Current'
-$sets = Add-FunctionNode 'NavisworksConnection.Client.SelectionSets.List@NavisworksConnection.Client.NavisSession' @(, @('session', 'NavisSession', $false)) @(, @('sets', 'SelectionSetInfo[]')) 'Lists the selection sets of the document.' -100 220 'SelectionSets.List'
+$session = Add-FunctionNode 'NavisworksConnection.Client.Session.Session.Connect@string' @(, @('titleFilter', 'string', $true)) @(, @('session', 'NavisSession')) 'Connects to the running Navisworks session.' -400 0 'Session.Connect'
+$info = Add-FunctionNode 'NavisworksConnection.Client.Document.Document.Info@NavisworksConnection.Client.NavisSession' @(, @('session', 'NavisSession', $false)) @(, @('info', 'Dictionary')) 'Reads information about the active document.' -100 -60 'Document.Info'
+$selection = Add-FunctionNode 'NavisworksConnection.Client.Selection.Selection.Current@NavisworksConnection.Client.NavisSession' @(, @('session', 'NavisSession', $false)) @(, @('items', 'ModelItemRef[]')) 'Items currently selected in Navisworks.' -100 80 'Selection.Current'
+$sets = Add-FunctionNode 'NavisworksConnection.Client.SelectionSets.SelectionSets.List@NavisworksConnection.Client.NavisSession' @(, @('session', 'NavisSession', $false)) @(, @('sets', 'SelectionSetInfo[]')) 'Lists the selection sets of the document.' -100 220 'SelectionSets.List'
 
 Connect $session.Outputs[0] $info.Inputs[0]
 Connect $session.Outputs[0] $selection.Inputs[0]

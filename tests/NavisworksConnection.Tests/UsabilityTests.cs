@@ -144,8 +144,10 @@ namespace NavisworksConnection.Tests
 
         private static IEnumerable<MethodInfo> ExportedNodes()
         {
+            // Node classes live in area sub-namespaces (NavisworksConnection.Client.Session, ...).
             return ClientAssembly.GetExportedTypes()
-                .Where(t => t.Namespace == "NavisworksConnection.Client")
+                .Where(t => t.Namespace == "NavisworksConnection.Client"
+                    || (t.Namespace != null && t.Namespace.StartsWith("NavisworksConnection.Client.", StringComparison.Ordinal)))
                 .SelectMany(t => t.GetMethods(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly))
                 .Where(m => !m.IsSpecialName);
         }

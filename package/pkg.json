@@ -1,7 +1,7 @@
 {
   "license": "MIT",
   "file_hash": null,
-  "name": "Navisworks Connection",
+  "name": "Navisworks",
   "version": "0.1.0",
   "description": "Dynamo nodes for Autodesk Navisworks 2026: read the model tree and properties, find items and create selection sets through the Navisworks Connection add-in.",
   "group": "",
@@ -11,10 +11,10 @@
     "coordination",
     "selection sets",
     "dynamo",
-    "navisworksconnection"
+    "navisworks connection"
   ],
   "dependencies": [],
-  "contents": "ZeroTouch library (NavisworksConnection.Client) that talks to the Navisworks Connection add-in for Navisworks Manage/Simulate 2026.",
+  "contents": "ZeroTouch library (NavisworksConnection.Client) that talks to the Navisworks Connection add-in for Navisworks Manage/Simulate 2026. Categories: Navisworks.Session, Navisworks.Document, Navisworks.Selection, Navisworks.FindItems, Navisworks.Properties, Navisworks.SelectionSets.",
   "engine_version": "3.7.0.11777",
   "engine": "dynamo",
   "engine_metadata": "",

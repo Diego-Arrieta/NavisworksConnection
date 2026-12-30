@@ -71,8 +71,8 @@ function New-ZipFromFolder([string]$zipPath, [string]$sourceFolder, [string]$ent
     }
 }
 
-# 1) Dynamo package ZIP: "Navisworks Connection/" folder with pkg.json, bin\ and extra\.
-New-ZipFromFolder -zipPath $packageZip -sourceFolder $packageDir -entryRoot "Navisworks Connection"
+# 1) Dynamo package ZIP: "Navisworks/" folder with pkg.json, bin\ and extra\.
+New-ZipFromFolder -zipPath $packageZip -sourceFolder $packageDir -entryRoot "Navisworks"
 
 # 2) Navisworks add-in bundle ZIP: "NavisworksConnection.bundle/" (per-user ApplicationPlugins bundle).
 if (Test-Path $bundleDir) { Remove-Item -Path $bundleDir -Recurse -Force }

@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using NavisworksConnection.Contract;
 
-namespace NavisworksConnection.Client
+namespace NavisworksConnection.Client.Properties
 {
     /// <summary>Properties of Navisworks model items (the Properties panel content).</summary>
     public static class Properties

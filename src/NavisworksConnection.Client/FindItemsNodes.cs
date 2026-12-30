@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using NavisworksConnection.Contract;
 
-namespace NavisworksConnection.Client
+namespace NavisworksConnection.Client.FindItems
 {
     /// <summary>
     /// Finds model items in Navisworks (the programmatic equivalent of Find Items).

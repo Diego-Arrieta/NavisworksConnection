@@ -1,5 +1,5 @@
 {
-    "Uuid":  "b547c532-c3eb-4887-bea3-d3da243c829d",
+    "Uuid":  "da16fb71-d746-417d-a541-b7e0d0982917",
     "IsCustomNode":  false,
     "Description":  "F1 smoke test: connects to Navisworks, reads document info, selection and selection sets.",
     "Name":  "F1_Connect_And_Info",
@@ -18,11 +18,11 @@
                   {
                       "ConcreteType":  "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
                       "NodeType":  "FunctionNode",
-                      "FunctionSignature":  "NavisworksConnection.Client.Session.Connect@string",
-                      "Id":  "1d5ca0f85ba24031809e788d4c094037",
+                      "FunctionSignature":  "NavisworksConnection.Client.Session.Session.Connect@string",
+                      "Id":  "6440b6b5fd8c41858de1a5ba189a3e56",
                       "Inputs":  [
                                      {
-                                         "Id":  "49bd31905d484c6995f42f734e4fea3b",
+                                         "Id":  "8278c91e985c41149ec53251208c70a6",
                                          "Name":  "titleFilter",
                                          "Description":  "string",
                                          "UsingDefaultValue":  true,
@@ -33,7 +33,7 @@
                                  ],
                       "Outputs":  [
                                       {
-                                          "Id":  "870e5cf41f4c4ecd9e522af2c6cdfae5",
+                                          "Id":  "6f46d2ae228948c39b51d70d179304f5",
                                           "Name":  "session",
                                           "Description":  "NavisSession",
                                           "UsingDefaultValue":  false,
@@ -48,11 +48,11 @@
                   {
                       "ConcreteType":  "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
                       "NodeType":  "FunctionNode",
-                      "FunctionSignature":  "NavisworksConnection.Client.Document.Info@NavisworksConnection.Client.NavisSession",
-                      "Id":  "6af9cd0e4f7a4b33a60e1bb54fa28447",
+                      "FunctionSignature":  "NavisworksConnection.Client.Document.Document.Info@NavisworksConnection.Client.NavisSession",
+                      "Id":  "1d0252dd654e4ea280b13ff225043f50",
                       "Inputs":  [
                                      {
-                                         "Id":  "a918e273b26f4d508bdf06e3db9b60d8",
+                                         "Id":  "aba8b9c715ae4cb1915f1e60a0e8e45c",
                                          "Name":  "session",
                                          "Description":  "NavisSession",
                                          "UsingDefaultValue":  false,
@@ -63,7 +63,7 @@
                                  ],
                       "Outputs":  [
                                       {
-                                          "Id":  "e099b4f03813401585383b1863c497cc",
+                                          "Id":  "e632ff3ba1824eb5883d4c26302d2df1",
                                           "Name":  "info",
                                           "Description":  "Dictionary",
                                           "UsingDefaultValue":  false,
@@ -78,11 +78,11 @@
                   {
                       "ConcreteType":  "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
                       "NodeType":  "FunctionNode",
-                      "FunctionSignature":  "NavisworksConnection.Client.Selection.Current@NavisworksConnection.Client.NavisSession",
-                      "Id":  "ea42e34ce39f4fef9495553ede74c0ab",
+                      "FunctionSignature":  "NavisworksConnection.Client.Selection.Selection.Current@NavisworksConnection.Client.NavisSession",
+                      "Id":  "4551b2a2284344e695647bc7a6cc0db5",
                       "Inputs":  [
                                      {
-                                         "Id":  "e6a696ad229e4d099d2b9931d0e48ca4",
+                                         "Id":  "29a0dbb99d3244ffb9e32b1e61433a6b",
                                          "Name":  "session",
                                          "Description":  "NavisSession",
                                          "UsingDefaultValue":  false,
@@ -93,7 +93,7 @@
                                  ],
                       "Outputs":  [
                                       {
-                                          "Id":  "6e5d4b38da22477d9e1c57e0391fa9e0",
+                                          "Id":  "0245d9d9620b41179e84061f74981a45",
                                           "Name":  "items",
                                           "Description":  "ModelItemRef[]",
                                           "UsingDefaultValue":  false,
@@ -108,11 +108,11 @@
                   {
                       "ConcreteType":  "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
                       "NodeType":  "FunctionNode",
-                      "FunctionSignature":  "NavisworksConnection.Client.SelectionSets.List@NavisworksConnection.Client.NavisSession",
-                      "Id":  "642cfb0bb85d4a699542eeddb4d0f9a4",
+                      "FunctionSignature":  "NavisworksConnection.Client.SelectionSets.SelectionSets.List@NavisworksConnection.Client.NavisSession",
+                      "Id":  "1faa8b1c2a504940bb58a90f5c1c7396",
                       "Inputs":  [
                                      {
-                                         "Id":  "8ced847ce85741bc8e3673ea969ad1e6",
+                                         "Id":  "fdf9cf8d707c40efb5a30ac7de4015df",
                                          "Name":  "session",
                                          "Description":  "NavisSession",
                                          "UsingDefaultValue":  false,
@@ -123,7 +123,7 @@
                                  ],
                       "Outputs":  [
                                       {
-                                          "Id":  "1328497734784aad935cc08b1f4172ee",
+                                          "Id":  "37e36de9997c4dd7afe701381776a007",
                                           "Name":  "sets",
                                           "Description":  "SelectionSetInfo[]",
                                           "UsingDefaultValue":  false,
@@ -139,11 +139,11 @@
                       "ConcreteType":  "CoreNodeModels.Watch, CoreNodeModels",
                       "WatchWidth":  320,
                       "WatchHeight":  200,
-                      "Id":  "9b12393cbd004705bdec7bf15da4e61c",
+                      "Id":  "246cc041d6a9427d9098c047d79ba9ba",
                       "NodeType":  "ExtensionNode",
                       "Inputs":  [
                                      {
-                                         "Id":  "7b5388da19494f6c9e6cc8868bb48722",
+                                         "Id":  "bf528e9cb7144e21973d5a96fe7f7187",
                                          "Name":  "",
                                          "Description":  "Node to show output from",
                                          "UsingDefaultValue":  false,
@@ -162,11 +162,11 @@
                       "ConcreteType":  "CoreNodeModels.Watch, CoreNodeModels",
                       "WatchWidth":  320,
                       "WatchHeight":  200,
-                      "Id":  "d1bae60aa84b4c4bb76120584b45f796",
+                      "Id":  "4784e9aa606a41b0b77641ccb51d20c6",
                       "NodeType":  "ExtensionNode",
                       "Inputs":  [
                                      {
-                                         "Id":  "40fbd825005f44bfb9fb25159b98fa2b",
+                                         "Id":  "d242842fb1bf440fb25862c43a57ca83",
                                          "Name":  "",
                                          "Description":  "Node to show output from",
                                          "UsingDefaultValue":  false,
@@ -185,11 +185,11 @@
                       "ConcreteType":  "CoreNodeModels.Watch, CoreNodeModels",
                       "WatchWidth":  320,
                       "WatchHeight":  200,
-                      "Id":  "8dd08617c1c047a99b985b29b1b5c5a8",
+                      "Id":  "7a4b9cf2e91f46799e67ec70e6383560",
                       "NodeType":  "ExtensionNode",
                       "Inputs":  [
                                      {
-                                         "Id":  "ee85b053103d41288b081559655de78f",
+                                         "Id":  "c094042fa2c1485da01cb2740e32c635",
                                          "Name":  "",
                                          "Description":  "Node to show output from",
                                          "UsingDefaultValue":  false,
@@ -207,34 +207,34 @@
               ],
     "Connectors":  [
                        {
-                           "Start":  "870e5cf41f4c4ecd9e522af2c6cdfae5",
-                           "End":  "a918e273b26f4d508bdf06e3db9b60d8",
-                           "Id":  "a09356a5d3c146db9b89c67e0596a888"
+                           "Start":  "6f46d2ae228948c39b51d70d179304f5",
+                           "End":  "aba8b9c715ae4cb1915f1e60a0e8e45c",
+                           "Id":  "7cc573dbd59841f1a2a8920338933c72"
                        },
                        {
-                           "Start":  "870e5cf41f4c4ecd9e522af2c6cdfae5",
-                           "End":  "e6a696ad229e4d099d2b9931d0e48ca4",
-                           "Id":  "5b9c4bde4d9a4bdfa2a60f885f0b5039"
+                           "Start":  "6f46d2ae228948c39b51d70d179304f5",
+                           "End":  "29a0dbb99d3244ffb9e32b1e61433a6b",
+                           "Id":  "b4fb68d7fe3240a2a0efcdd3e3dbb709"
                        },
                        {
-                           "Start":  "870e5cf41f4c4ecd9e522af2c6cdfae5",
-                           "End":  "8ced847ce85741bc8e3673ea969ad1e6",
-                           "Id":  "c6edda32b9e0406c9b7d4454489aea14"
+                           "Start":  "6f46d2ae228948c39b51d70d179304f5",
+                           "End":  "fdf9cf8d707c40efb5a30ac7de4015df",
+                           "Id":  "6df85fd94e624aec9ba9ff337780b9a4"
                        },
                        {
-                           "Start":  "e099b4f03813401585383b1863c497cc",
-                           "End":  "7b5388da19494f6c9e6cc8868bb48722",
-                           "Id":  "037f7e7dcd644941a81e6ccfbf723830"
+                           "Start":  "e632ff3ba1824eb5883d4c26302d2df1",
+                           "End":  "bf528e9cb7144e21973d5a96fe7f7187",
+                           "Id":  "a397d5ff7c97463d8bc82302a9dc8481"
                        },
                        {
-                           "Start":  "6e5d4b38da22477d9e1c57e0391fa9e0",
-                           "End":  "40fbd825005f44bfb9fb25159b98fa2b",
-                           "Id":  "9de4a10adedc42e29ceab2835c8c2ae6"
+                           "Start":  "0245d9d9620b41179e84061f74981a45",
+                           "End":  "d242842fb1bf440fb25862c43a57ca83",
+                           "Id":  "99a90a77cae6487ba3120570f47a5643"
                        },
                        {
-                           "Start":  "1328497734784aad935cc08b1f4172ee",
-                           "End":  "ee85b053103d41288b081559655de78f",
-                           "Id":  "2c7b327cec17413581ebf1a7898eb14e"
+                           "Start":  "37e36de9997c4dd7afe701381776a007",
+                           "End":  "c094042fa2c1485da01cb2740e32c635",
+                           "Id":  "aed42b2c390e41ecbeaa9c12316dd09c"
                        }
                    ],
     "Dependencies":  [
@@ -268,7 +268,7 @@
                                    {
                                        "ShowGeometry":  false,
                                        "Name":  "Session.Connect",
-                                       "Id":  "1d5ca0f85ba24031809e788d4c094037",
+                                       "Id":  "6440b6b5fd8c41858de1a5ba189a3e56",
                                        "IsSetAsInput":  false,
                                        "IsSetAsOutput":  false,
                                        "Excluded":  false,
@@ -278,7 +278,7 @@
                                    {
                                        "ShowGeometry":  false,
                                        "Name":  "Document.Info",
-                                       "Id":  "6af9cd0e4f7a4b33a60e1bb54fa28447",
+                                       "Id":  "1d0252dd654e4ea280b13ff225043f50",
                                        "IsSetAsInput":  false,
                                        "IsSetAsOutput":  false,
                                        "Excluded":  false,
@@ -288,7 +288,7 @@
                                    {
                                        "ShowGeometry":  false,
                                        "Name":  "Selection.Current",
-                                       "Id":  "ea42e34ce39f4fef9495553ede74c0ab",
+                                       "Id":  "4551b2a2284344e695647bc7a6cc0db5",
                                        "IsSetAsInput":  false,
                                        "IsSetAsOutput":  false,
                                        "Excluded":  false,
@@ -298,7 +298,7 @@
                                    {
                                        "ShowGeometry":  false,
                                        "Name":  "SelectionSets.List",
-                                       "Id":  "642cfb0bb85d4a699542eeddb4d0f9a4",
+                                       "Id":  "1faa8b1c2a504940bb58a90f5c1c7396",
                                        "IsSetAsInput":  false,
                                        "IsSetAsOutput":  false,
                                        "Excluded":  false,
@@ -308,7 +308,7 @@
                                    {
                                        "ShowGeometry":  false,
                                        "Name":  "Watch",
-                                       "Id":  "9b12393cbd004705bdec7bf15da4e61c",
+                                       "Id":  "246cc041d6a9427d9098c047d79ba9ba",
                                        "IsSetAsInput":  false,
                                        "IsSetAsOutput":  false,
                                        "Excluded":  false,
@@ -318,7 +318,7 @@
                                    {
                                        "ShowGeometry":  false,
                                        "Name":  "Watch",
-                                       "Id":  "d1bae60aa84b4c4bb76120584b45f796",
+                                       "Id":  "4784e9aa606a41b0b77641ccb51d20c6",
                                        "IsSetAsInput":  false,
                                        "IsSetAsOutput":  false,
                                        "Excluded":  false,
@@ -328,7 +328,7 @@
                                    {
                                        "ShowGeometry":  false,
                                        "Name":  "Watch",
-                                       "Id":  "8dd08617c1c047a99b985b29b1b5c5a8",
+                                       "Id":  "7a4b9cf2e91f46799e67ec70e6383560",
                                        "IsSetAsInput":  false,
                                        "IsSetAsOutput":  false,
                                        "Excluded":  false,

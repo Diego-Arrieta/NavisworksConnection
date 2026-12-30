@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using NavisworksConnection.Contract;
 
-namespace NavisworksConnection.Client
+namespace NavisworksConnection.Client.SelectionSets
 {
     /// <summary>Selection and search sets stored in the Navisworks document (the Sets panel).</summary>
     public static class SelectionSets

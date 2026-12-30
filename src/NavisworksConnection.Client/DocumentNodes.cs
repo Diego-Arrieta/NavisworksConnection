@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using NavisworksConnection.Contract;
 
-namespace NavisworksConnection.Client
+namespace NavisworksConnection.Client.Document
 {
     /// <summary>Information about the document open in Navisworks.</summary>
     public static class Document

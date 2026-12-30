@@ -24,6 +24,13 @@
 - FindItems tries display names first (`HasPropertyByDisplayName`), falls back to internal names
   (`HasPropertyByName`) when there are no matches; unknown names return 0, never throw.
 - Navisworks 2026 UI here is Spanish: category "Item" displays as "Elemento", "Name" as "Tipo".
+- Dynamo package name is `Navisworks` (folder in packages = `Navisworks`). Node classes live in area
+  sub-namespaces `NavisworksConnection.Client.<Area>` (Session, Document, Selection, FindItems,
+  Properties, SelectionSets); DynamoCustomization maps each namespace to category `Navisworks.<Area>`
+  (dot = nested category → root `Navisworks` with one folder per area). ZeroTouch FunctionSignature
+  is therefore `NavisworksConnection.Client.<Area>.<Class>.<Method>@...` (e.g.
+  `NavisworksConnection.Client.Document.Document.Info@NavisworksConnection.Client.NavisSession`).
+  Shared types (NavisSession, ModelItemRef, PropertyItem, SelectionSetInfo/Result) stay in the root namespace.
 
 ## Pitfalls
 

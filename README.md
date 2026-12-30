@@ -2,8 +2,20 @@
 
 Dynamo nodes for Autodesk Navisworks Manage/Simulate 2026. A small add-in inside Navisworks
 exposes the Navisworks .NET API over a local named pipe; a netstandard2.0 Dynamo package
-(`Navisworks Connection`) talks to it from Dynamo Sandbox 2.x/3.x/4.x, Dynamo for Revit and Dynamo
+(`Navisworks`) talks to it from Dynamo Sandbox 2.x/3.x/4.x, Dynamo for Revit and Dynamo
 for Civil 3D.
+
+In the Dynamo library the nodes are grouped under the **Navisworks** root, one folder per area:
+
+```
+Navisworks
+├── Session       Session.Connect · Session.List
+├── Document      Document.Info
+├── Selection     Selection.Current
+├── FindItems     FindItems.ByProperty
+├── Properties    Properties.Get
+└── SelectionSets SelectionSets.Create · SelectionSets.List
+```
 
 **Status: F1 (spike) complete and verified against Navisworks Manage 2026.3.** See
 [Roadmap](#roadmap) for the remaining phases.
@@ -13,7 +25,7 @@ for Civil 3D.
 Download the artifacts from the [Releases](https://github.com/Diego-Arrieta/NavisworksConnection/releases) page:
 
 1. **Dynamo package — `NavisworksConnection-v0.1.0.zip`**
-   Unzip it so that the `Navisworks Connection` folder sits directly inside your Dynamo `packages`
+   Unzip it so that the `Navisworks` folder sits directly inside your Dynamo `packages`
    folder (`%AppData%\Dynamo\Dynamo Core\<version>\packages`, `...\Dynamo Revit\<version>\packages`,
    or `%AppData%\Autodesk\C3D <year>\Dynamo\<version>\packages`), or use Dynamo →
    **Packages → Install from file…**.
@@ -25,7 +37,7 @@ Download the artifacts from the [Releases](https://github.com/Diego-Arrieta/Navi
      (per-user) or `C:\ProgramData\Autodesk\ApplicationPlugins\` (all users).
 3. Open Navisworks 2026 with a model and start the connection: click **Navisworks Connection** in the Add-ins
    ribbon, or launch with `-ExecuteAddInPlugin "NavisworksConnection.Plugin.NWCN"`.
-4. Open Dynamo (3.x or 2.x), connect `Session.Connect` to the other Navisworks Connection nodes and run.
+4. Open Dynamo (3.x or 2.x), connect `Session.Connect` to the other Navisworks nodes and run.
 
 > **Windows Tip:** if Windows flags a downloaded ZIP/MSI as coming from the internet, right-click
 > it → **Properties → Unblock** before extracting/running.
@@ -38,7 +50,7 @@ Release artifacts (Dynamo package ZIP, add-in ZIP and per-user MSI) are produced
 ```
 Dynamo host (net48 / net8 / net10)          Navisworks 2026 (net48)
 ┌────────────────────────────────────┐      ┌──────────────────────────────────┐
-│ Navisworks Connection package      │ JSON │ Navisworks Connection add-in     │
+│ Navisworks package                 │ JSON │ Navisworks Connection add-in     │
 │  NavisworksConnection.Client.dll   │◀────▶│  pipe server + UI dispatcher     │
 │  NavisworksConnection.Client.Core  │ pipe │  NavisworksConnection.Plugin.dll │
 │  NavisworksConnection.Contract     │      │  → Autodesk.Navisworks.Api       │
@@ -163,18 +175,18 @@ The verbose XML contains the evaluated outputs (`Session.Connect` → session, `
 dictionary, `Selection.Current` → items, `SelectionSets.List` → sets). `samples\make-f1-graph.ps1`
 regenerates the `.dyn` file.
 
-## F1 nodes
+## F1 nodes (Dynamo library: `Navisworks` → folder)
 
-| Node | What it does |
-|---|---|
-| `Session.Connect(titleFilter = "")` | Connects to the running Navisworks session (optional filter when several are open). |
-| `Session.List()` | Lists the sessions with the connection active (`pid: document`). |
-| `Document.Info(session)` | Title, file name, units, model count, model names and document stamp. |
-| `Selection.Current(session)` | Items currently selected in Navisworks. |
-| `FindItems.ByProperty(session, category, property, value, ignoreCase = true)` | Find Items equivalent. Uses the names shown in the Properties panel; internal names are accepted as fallback. |
-| `Properties.Get(session, item)` | All properties of an item as `Category.Property = Value` entries (with internal names). |
-| `SelectionSets.Create(session, name, items)` | Creates a selection set, or replaces an existing set with the same name (upsert). |
-| `SelectionSets.List(session)` | Lists the selection sets, search sets and folders of the document. |
+| Folder | Node | What it does |
+|---|---|---|
+| Session | `Session.Connect(titleFilter = "")` | Connects to the running Navisworks session (optional filter when several are open). |
+| Session | `Session.List()` | Lists the sessions with the connection active (`pid: document`). |
+| Document | `Document.Info(session)` | Title, file name, units, model count, model names and document stamp. |
+| Selection | `Selection.Current(session)` | Items currently selected in Navisworks. |
+| FindItems | `FindItems.ByProperty(session, category, property, value, ignoreCase = true)` | Find Items equivalent. Uses the names shown in the Properties panel; internal names are accepted as fallback. |
+| Properties | `Properties.Get(session, item)` | All properties of an item as `Category.Property = Value` entries (with internal names). |
+| SelectionSets | `SelectionSets.Create(session, name, items)` | Creates a selection set, or replaces an existing set with the same name (upsert). |
+| SelectionSets | `SelectionSets.List(session)` | Lists the selection sets, search sets and folders of the document. |
 
 `ModelItemRef` and `PropertyItem` have readable `ToString()` values for Watch nodes.
 
@@ -187,11 +199,12 @@ regenerates the `.dyn` file.
 - `Properties.Get`: 32 properties with internal names.
 - `SelectionSets.Create` twice: `Created` then `Updated` (no duplicates); `SelectionSets.List`
   shows the set.
-- **Dynamo 3.7.0.11575 (DynamoCoreRuntime 3.7.0, `DynamoCLI.exe`)**: package
-  `Navisworks Connection 0.1.0` loaded, and `samples\F1_Connect_And_Info.dyn` evaluated against the
-  live Navisworks session: `Session.Connect` → `Navisworks: gatehouse_pub.nwd`, `Document.Info` →
-  dictionary with `Units: Millimeters`, `ModelCount: 1`, `Selection.Current` → selected item,
-  `SelectionSets.List` → `glass [Selection Set]`.
+- **Dynamo 3.7.0.11575 (DynamoCoreRuntime 3.7.0, `DynamoCLI.exe`)**: package `Navisworks 0.1.0`
+  loaded from `packages\Navisworks` (library root `Navisworks` with folders Session, Document,
+  Selection, FindItems, Properties, SelectionSets), and `samples\F1_Connect_And_Info.dyn` evaluated
+  against the live Navisworks session: `Session.Connect` → `Navisworks: gatehouse_pub.nwd`,
+  `Document.Info` → dictionary with `Units: Millimeters`, `ModelCount: 1`, `Selection.Current` →
+  selected item, `SelectionSets.List` → `glass [Selection Set]`.
 
 ## Tests and CI
 

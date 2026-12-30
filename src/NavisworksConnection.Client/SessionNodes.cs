@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using NavisworksConnection.Client.Core;
 
-namespace NavisworksConnection.Client
+namespace NavisworksConnection.Client.Session
 {
     /// <summary>
     /// Connects Dynamo to a running Autodesk Navisworks 2026 session through the NavisworksConnection plugin.

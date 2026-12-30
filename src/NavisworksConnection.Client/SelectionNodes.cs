@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using NavisworksConnection.Contract;
 
-namespace NavisworksConnection.Client
+namespace NavisworksConnection.Client.Selection
 {
     /// <summary>Selection state of the Navisworks document.</summary>
     public static class Selection

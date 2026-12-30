@@ -10,8 +10,11 @@ local named pipe (see `README.md`).
 - `src/NavisworksConnection.Client.Core` — netstandard2.0, Newtonsoft.Json: `ConnectionClient`, session
   discovery (`%AppData%\NavisworksConnection\sessions\*.json`).
 - `src/NavisworksConnection.Client` — netstandard2.0 ZeroTouch nodes. One assembly loads in Dynamo 2.x
-  (net48), 3.x (net8) and 4.x (net10): no DynamoCore/DynamoServices reference, categories come
-  from `NavisworksConnection_DynamoCustomization.xml`, descriptions from XML docs.
+  (net48), 3.x (net8) and 4.x (net10): no DynamoCore/DynamoServices reference, descriptions from XML
+  docs. Package name is `Navisworks`; node classes live in area sub-namespaces
+  `NavisworksConnection.Client.<Area>` and `NavisworksConnection_DynamoCustomization.xml` maps each
+  one to category `Navisworks.<Area>` (library root `Navisworks`, one folder per area). Shared types
+  (NavisSession, ModelItemRef, PropertyItem, SelectionSetInfo/Result) stay in the root namespace.
 - `src/NavisworksConnection.Plugin` — net48 x64 Navisworks add-in (API v23 = Navisworks 2026). References
   Navisworks DLLs from `$(NavisworksDir)` with `Private=false`; never commit or copy them.
 - `tests/NavisworksConnection.Tests` — net10.0 xUnit.
