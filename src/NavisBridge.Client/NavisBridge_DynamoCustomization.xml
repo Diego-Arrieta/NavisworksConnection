@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<doc>
+  <assembly>
+    <name>NavisBridge.Client</name>
+  </assembly>
+  <namespaces>
+    <namespace name="NavisBridge.Client">
+      <category>NavisBridge</category>
+    </namespace>
+  </namespaces>
+</doc>

@@ -1,0 +1,27 @@
+{
+  "license": "MIT",
+  "file_hash": null,
+  "name": "Navisworks Bridge",
+  "version": "0.1.0",
+  "description": "Dynamo nodes for Autodesk Navisworks 2026: read the model tree and properties, find items and create selection sets through the NavisBridge add-in.",
+  "group": "",
+  "keywords": [
+    "navisworks",
+    "bim",
+    "coordination",
+    "selection sets",
+    "dynamo",
+    "navisbridge"
+  ],
+  "dependencies": [],
+  "contents": "ZeroTouch library (NavisBridge.Client) that talks to the NavisBridge add-in for Navisworks Manage/Simulate 2026.",
+  "engine_version": "3.7.0.11777",
+  "engine": "dynamo",
+  "engine_metadata": "",
+  "site_url": "",
+  "repository_url": "https://github.com/Diego-Arrieta/NavisBridge",
+  "contains_binaries": true,
+  "node_libraries": [
+    "NavisBridge.Client, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

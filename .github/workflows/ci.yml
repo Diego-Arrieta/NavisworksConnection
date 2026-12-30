@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      # Builds and tests everything that does not need a Navisworks installation
+      # (Contract, Client.Core, Client and Tests). The plugin is built locally.
+      - name: Build (CI solution filter)
+        run: dotnet build NavisBridge.CI.slnf -c Release
+
+      - name: Test
+        run: dotnet test NavisBridge.CI.slnf -c Release --no-build

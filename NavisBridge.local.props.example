@@ -1,0 +1,9 @@
+<Project>
+  <!--
+    Copy this file to NavisBridge.local.props (it is git-ignored) and point it to your own
+    Navisworks Manage or Simulate 2026 installation. Only the plugin project uses it.
+  -->
+  <PropertyGroup>
+    <NavisworksDir>C:\Program Files\Autodesk\Navisworks Manage 2026\</NavisworksDir>
+  </PropertyGroup>
+</Project>

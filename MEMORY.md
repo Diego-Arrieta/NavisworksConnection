@@ -1,0 +1,36 @@
+# MEMORY.md — NavisBridge
+
+## Current state (F1 complete, 2026-12-30)
+
+- Repo scaffolded with Contract / Client.Core / Client (netstandard2.0) / Plugin (net48) / Tests (net10).
+- 8 nodes exported: Session.Connect, Session.List, Document.Info, Selection.Current,
+  FindItems.ByProperty, Properties.Get, SelectionSets.Create, SelectionSets.List.
+- 18 tests pass; CI solution filter `NavisBridge.CI.slnf` builds 0 warnings; plugin builds against
+  Navisworks Manage 2026.3 (API 23.3.1460.83, Newtonsoft 13.0.3 shipped with Navisworks).
+- Verified end-to-end on real Navisworks 2026.3 GUI (gatehouse_pub.nwd): see README "Verified".
+
+## Key decisions
+
+- Client is a single netstandard2.0 assembly (covers net48/net8/net10 hosts); no DynamoCore
+  reference, so no `[NodeName]` attributes — categories via DynamoCustomization.xml, docs via XML.
+- JSON via Newtonsoft (already present in both Navisworks and Dynamo hosts); plugin references
+  Navisworks' own Newtonsoft with Private=false.
+- Model items cross the pipe as index paths (`CreateIndexPath`/`ResolveIndexPath`).
+- `Document.SelectionSets.AddCopy` creates an unnamed set; name it with `EditDisplayName` on the
+  last root child. Upsert = remove existing non-group set with same name, then add + name.
+- FindItems tries display names first (`HasPropertyByDisplayName`), falls back to internal names
+  (`HasPropertyByName`) when there are no matches; unknown names return 0, never throw.
+- Navisworks 2026 UI here is Spanish: category "Item" displays as "Elemento", "Name" as "Tipo".
+
+## Pitfalls
+
+- `-ExecuteAddInPlugin "NavisBridge.Plugin.NAVB"` works on the Roamer command line (plugin id =
+  `<PluginName>.<DeveloperId>`); the dock pane is created by the add-in and auto-starts the bridge.
+- Bundle manifests: UTF-8 **without BOM** (`%AppData%\Autodesk\ApplicationPlugins\NavisBridge.bundle`,
+  `Contents\2026\...`, `SeriesMin/Max="Nw23"`).
+- `UiDispatcher` must capture the UI dispatcher from the UI thread (AddInPlugin.Execute /
+  DockPanePlugin.CreateControlPane). Automated (`NavisworksApplication`) mode has no pumping
+  dispatcher, so use the GUI + command line switch for smoke tests.
+- Shell-launched Roamer.exe dies when the launching shell command ends: keep launch + checks in
+  one script, or use a persistent session.
+- `BridgeRuntime.EnsureStarted` must tolerate a null/not-ready `Application.ActiveDocument`.

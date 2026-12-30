@@ -1,0 +1,57 @@
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+artifacts/
+
+# Local developer configuration (points to your own Navisworks installation)
+NavisBridge.local.props
+
+# Never commit Autodesk binaries (Navisworks DLLs are provided by the local installation)
+Autodesk.Navisworks*.dll
+Autodesk.Navisworks*.xml
+*.nupkg
+
+# Visual Studio / VS Code / Rider
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.user
+*.suo
+*.rsuser
+*.userosscache
+*.sln.docstates
+*.sln.iml
+*.code-workspace
+
+# Test results & coverage
+[Tt]est[Rr]esult*/
+coverage*.json
+coverage*.xml
+coverage*.info
+*.coverage
+*.coveragexml
+
+# NuGet
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+
+# Misc
+*.binlog
+*.tmp
+*.pdb
+*.log
+.DS_Store
+Thumbs.db

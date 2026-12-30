@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="src/NavisBridge.Contract/NavisBridge.Contract.csproj" />
+  <Project Path="src/NavisBridge.Client.Core/NavisBridge.Client.Core.csproj" />
+  <Project Path="src/NavisBridge.Client/NavisBridge.Client.csproj" />
+  <Project Path="src/NavisBridge.Plugin/NavisBridge.Plugin.csproj" />
+  <Project Path="tests/NavisBridge.Tests/NavisBridge.Tests.csproj" />
+</Solution>

@@ -1,0 +1,15 @@
+<UserControl x:Class="NavisBridge.Plugin.Ui.StatusPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             MinWidth="240">
+  <StackPanel Margin="12">
+    <TextBlock Text="NavisBridge" FontSize="18" FontWeight="SemiBold" />
+    <TextBlock Margin="0,2,0,10" Text="Dynamo for Navisworks 2026" Opacity="0.7" />
+    <TextBlock x:Name="StatusText" FontWeight="SemiBold" Margin="0,0,0,4" />
+    <TextBlock x:Name="DocumentText" TextWrapping="Wrap" Margin="0,0,0,4" />
+    <TextBlock x:Name="PipeText" TextWrapping="Wrap" Margin="0,0,0,4" />
+    <TextBlock x:Name="OperationsText" Margin="0,0,0,12" />
+    <TextBlock TextWrapping="Wrap" Opacity="0.7"
+               Text="The bridge is running while Navisworks is open. In Dynamo use the NavisBridge nodes: Session.Connect, Document.Info, Selection.Current, FindItems.ByProperty, Properties.Get, SelectionSets.Create and SelectionSets.List." />
+  </StackPanel>
+</UserControl>

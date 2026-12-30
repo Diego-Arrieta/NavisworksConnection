@@ -1,0 +1,27 @@
+<Project>
+
+  <!-- Per-developer override (not versioned): copy NavisBridge.local.props.example to NavisBridge.local.props -->
+  <Import Project="NavisBridge.local.props" Condition="Exists('NavisBridge.local.props')" />
+
+  <PropertyGroup>
+    <!-- Navisworks installation used to compile the plugin (never copied to the output). Override with the NavisworksDir environment variable or NavisBridge.local.props. -->
+    <NavisworksDir Condition="'$(NavisworksDir)' == ''">C:\Program Files\Autodesk\Navisworks Manage 2026\</NavisworksDir>
+    <NavisworksDir Condition="!HasTrailingSlash('$(NavisworksDir)')">$(NavisworksDir)\</NavisworksDir>
+
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- CS1591: missing XML doc comments on non-node members (nodes are covered by UsabilityTests). -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <Version>0.1.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>0.1.0.0</FileVersion>
+    <Company>NavisBridge</Company>
+    <Product>NavisBridge</Product>
+    <Authors>NavisBridge contributors</Authors>
+    <Copyright>Copyright (c) NavisBridge contributors</Copyright>
+  </PropertyGroup>
+
+</Project>
