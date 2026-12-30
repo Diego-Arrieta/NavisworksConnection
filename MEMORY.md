@@ -37,7 +37,11 @@
 - Shell-launched Roamer.exe dies when the launching shell command ends: keep launch + checks in
   one script, or use a persistent session.
 - `ConnectionRuntime.EnsureStarted` must tolerate a null/not-ready `Application.ActiveDocument`.
-- MSI: WiX 4.0.5 (v7 requires the OSMF EULA), pinned in `dotnet-tools.json`; per-user package
-  (`Scope="perUser"`) installs into `AppDataFolder\Autodesk\ApplicationPlugins\NavisworksConnection.bundle`.
-  Verified: msiexec /i (exit 0), files placed, uninstall removes them, reinstall + live Dynamo run OK.
-  Build: `dotnet tool run wix -- build installer\NavisworksConnection.Addin.wxs -arch x64 -d Version=0.1.0 -d BundleDir=<staged bundle> -o <msi>`.
+- MSI: WiX 4.0.5 (v7 requires the OSMF EULA), pinned in `dotnet-tools.json`; per-user package installs into
+  `AppDataFolder\Autodesk\ApplicationPlugins\NavisworksConnection.bundle`. Must declare explicitly
+  `ALLUSERS=2` + `MSIINSTALLPERUSER=1` (Scope="perUser" alone left the Property table without them),
+  `Language="1033"` (default gave ProductLanguage 0) and `AllowSameVersionUpgrades="yes"`.
+  Wizard UI: `WixUI_Minimal` from `WixToolset.UI.wixext/4.0.5` (`wix extension add`, build with
+  `-ext WixToolset.UI.wixext`); WixUI_Minimal already defines ARPNOMODIFY (do not redeclare).
+  ProductCode is generated per build: uninstall old test MSIs by ProductCode before comparing entries.
+  Verified: msiexec /i (exit 0), one Apps entry, uninstall removes bundle, reinstall + live Dynamo run OK.

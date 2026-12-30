@@ -102,9 +102,12 @@ if (-not $SkipInstaller) {
         & dotnet tool restore | Out-Null
         if ($LASTEXITCODE -ne 0) { throw "dotnet tool restore failed with exit code $LASTEXITCODE." }
 
+        # Wizard UI extension (idempotent; downloads on first use).
+        & dotnet tool run wix -- extension add WixToolset.UI.wixext/4.0.5 | Out-Null
+
         if (Test-Path $addinMsi) { Remove-Item -Path $addinMsi -Force }
         & dotnet tool run wix -- build (Join-Path $repoRoot "installer\NavisworksConnection.Addin.wxs") -arch x64 `
-            -d "Version=$Version" -d "BundleDir=$bundleDir" -o $addinMsi
+            -ext WixToolset.UI.wixext -d "Version=$Version" -d "BundleDir=$bundleDir" -o $addinMsi
         if ($LASTEXITCODE -ne 0) { throw "WiX MSI build failed with exit code $LASTEXITCODE." }
     }
     finally {
