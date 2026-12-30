@@ -75,9 +75,10 @@ $bundleBin = Join-Path $bundleDir "Contents\2026"
 New-Item -ItemType Directory -Force -Path $bundleBin | Out-Null
 
 $manifest = Get-Content (Join-Path $repoRoot "docs\package-contents.xml") -Raw
-$manifest = $manifest -replace 'AppVersion="[^"]+"', "AppVersion=`"$Version.0`""
-$manifest = $manifest -replace 'FriendlyVersion="[^"]+"', "FriendlyVersion=`"$Version`""
-$manifest = $manifest -replace '\bVersion="[^"]+"', "Version=`"$Version`""
+# Case-sensitive replacements: the XML declaration uses lowercase version="1.0".
+$manifest = $manifest -creplace 'AppVersion="[^"]+"', "AppVersion=`"$Version.0`""
+$manifest = $manifest -creplace 'FriendlyVersion="[^"]+"', "FriendlyVersion=`"$Version`""
+$manifest = $manifest -creplace 'AppType="ManagedPlugin" Version="[^"]+"', "AppType=`"ManagedPlugin`" Version=`"$Version`""
 [System.IO.File]::WriteAllText((Join-Path $bundleDir "PackageContents.xml"), $manifest, (New-Object System.Text.UTF8Encoding($false)))
 
 Copy-Item (Join-Path $pluginOut "NavisBridge.Plugin.dll") $bundleBin -Force
