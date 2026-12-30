@@ -33,6 +33,8 @@ local named pipe (see `README.md`).
 - Never hold Navisworks API objects across requests; DTOs only cross the pipe. Items travel as
   index paths (`Document.Models.CreateIndexPath` / `ResolveIndexPath`).
 - Every operation runs on the Navisworks UI thread (`OperationRouter` → `UiDispatcher`).
+- The bridge auto-starts with Navisworks through `ConnectionBootPlugin : EventWatcherPlugin`
+  (`OnLoaded` → `ConnectionRuntime.EnsureStarted()`); do not rely on the user clicking the ribbon.
 - Usability is tested: new nodes must pass `UsabilityTests` (XML docs with `<returns name>`,
   `<Entity>.<Operation>` names, write nodes have a List/Get counterpart, no `object` parameters).
 - Writes are upserts by name; errors are `ConnectionOperationException` with an `ErrorCodes` value and

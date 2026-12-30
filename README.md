@@ -45,8 +45,8 @@ Download the artifacts from the [Releases](https://github.com/Diego-Arrieta/Navi
      Windows Settings → Apps (**Navisworks Connection Add-in**).
    - **ZIP:** unzip `NavisworksConnection.bundle` into `%AppData%\Autodesk\ApplicationPlugins\`
      (per-user) or `C:\ProgramData\Autodesk\ApplicationPlugins\` (all users).
-3. Open Navisworks 2026 with a model and start the connection: click **Navisworks Connection** in the Add-ins
-   ribbon, or launch with `-ExecuteAddInPlugin "NavisworksConnection.Plugin.NWCN"`.
+3. Open Navisworks 2026 with a model — the connection starts automatically with Navisworks (the
+   **Navisworks Connection** button in the Add-ins ribbon and its dock pane remain as diagnostics).
 4. Open Dynamo (3.x or 2.x), connect `Session.Connect` to the other Navisworks nodes and run.
 
 > **Windows Tip:** if Windows flags a downloaded ZIP/MSI as coming from the internet, right-click
@@ -142,17 +142,20 @@ dotnet build src\NavisworksConnection.Plugin -c Release -p:DeployToNavisworks=tr
 
 ### Start the connection in Navisworks
 
-Open Navisworks 2026 with a model, then either:
+The connection **starts automatically when Navisworks opens**: the add-in contains an
+`EventWatcherPlugin` (the plugin type Navisworks loads eagerly at startup) that starts the pipe
+server and publishes `%AppData%\NavisworksConnection\sessions\{pid}.json` (pipe name +
+per-session token). Just open Navisworks 2026 with your model and run the Dynamo graph.
 
-- click **Navisworks Connection** in the Add-ins ribbon, or open the **Navisworks Connection** dock pane, or
+Fallbacks / diagnostics:
+
+- click **Navisworks Connection** in the Add-ins ribbon, or open the **Navisworks Connection**
+  dock pane (shows `Connection: running`, the pipe name and the operations served), or
 - launch with the command line switch:
+  `Roamer.exe -OpenFile "model.nwd" -ExecuteAddInPlugin "NavisworksConnection.Plugin.NWCN"`.
 
-  ```text
-  Roamer.exe -OpenFile "model.nwd" -ExecuteAddInPlugin "NavisworksConnection.Plugin.NWCN"
-  ```
-
-The dock pane shows `Connection: running`, the pipe name and the operations served. The plugin
-publishes `%AppData%\NavisworksConnection\sessions\{pid}.json` (pipe name + per-session token).
+If `Session.Connect` reports "No Navisworks session found", Navisworks is closed or was opened
+before the add-in was installed: restart Navisworks (or click the ribbon button).
 
 ### Install the Dynamo package
 

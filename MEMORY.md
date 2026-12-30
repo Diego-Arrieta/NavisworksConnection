@@ -46,6 +46,11 @@
 
 - `-ExecuteAddInPlugin "NavisworksConnection.Plugin.NWCN"` works on the Roamer command line (plugin id =
   `<PluginName>.<DeveloperId>`); the dock pane is created by the add-in and auto-starts the connection.
+- Auto-start: `EventWatcherPlugin` is the only Navisworks plugin type loaded eagerly at application
+  start (same mechanism as pyNavis BootPlugin). `ConnectionBootPlugin` (`NavisworksConnection.Boot.NWCN`)
+  calls `ConnectionRuntime.EnsureStarted()` in `OnLoaded()` and `Shutdown()` in `OnUnloading()`.
+  Verified: Roamer launched with only `-OpenFile` publishes `sessions\{pid}.json` and DynamoCLI
+  evaluates the graph against it. AddInPlugin/dock pane stay as manual fallbacks.
 - Bundle manifests: UTF-8 **without BOM** (`%AppData%\Autodesk\ApplicationPlugins\NavisworksConnection.bundle`,
   `Contents\2026\...`, `SeriesMin/Max="Nw23"`).
 - `UiDispatcher` must capture the UI dispatcher from the UI thread (AddInPlugin.Execute /

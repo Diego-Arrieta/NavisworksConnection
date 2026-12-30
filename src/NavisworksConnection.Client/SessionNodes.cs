@@ -7,9 +7,9 @@ using NavisworksConnection.Client.Core;
 namespace NavisworksConnection.Client.Session
 {
     /// <summary>
-    /// Connects Dynamo to a running Autodesk Navisworks 2026 session through the NavisworksConnection plugin.
-    /// Start the connection once in Navisworks: click <c>Navisworks Connection</c> in the Add-ins ribbon (or open
-    /// the NavisworksConnection dock pane).
+    /// Connects Dynamo to a running Autodesk Navisworks 2026 session through the Navisworks Connection
+    /// plugin. The connection starts automatically when Navisworks starts; if Navisworks is already
+    /// open without it, click <c>Navisworks Connection</c> in the Add-ins ribbon or open its dock pane.
     /// </summary>
     public static class Session
     {

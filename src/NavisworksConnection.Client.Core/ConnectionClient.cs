@@ -140,7 +140,7 @@ namespace NavisworksConnection.Client.Core
             {
                 throw new ConnectionException(
                     ErrorCodes.NoSession,
-                    "No Navisworks session found. Open Navisworks 2026 with your model and click the Navisworks Connection button (or open the Navisworks Connection dock pane) to start the connection.");
+                    "No Navisworks session found. Open Navisworks 2026 with your model: the connection starts automatically when Navisworks starts. If it is already open without a connection, click Navisworks Connection in the Add-ins ribbon or open its dock pane.");
             }
 
             IReadOnlyList<SessionDescriptor> matches = sessions;
