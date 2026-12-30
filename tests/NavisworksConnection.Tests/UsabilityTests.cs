@@ -128,6 +128,49 @@ namespace NavisworksConnection.Tests
         }
 
         [Fact]
+        public void Customization_MapsEveryNodeNamespaceToNavisworksRoot()
+        {
+            string file = Path.Combine(AppContext.BaseDirectory, "NavisworksConnection.Client_DynamoCustomization.xml");
+            Assert.True(File.Exists(file), "Customization XML not found next to the client assembly.");
+
+            // Dynamo resolves customization by assembly file name: {AssemblyFileName}_DynamoCustomization.xml.
+            Assert.Equal(ClientAssembly.GetName().Name + "_DynamoCustomization.xml", Path.GetFileName(file));
+
+            XDocument doc = XDocument.Load(file);
+            Assert.Equal(ClientAssembly.GetName().Name, doc.Root!.Element("assembly")!.Element("name")!.Value);
+
+            Dictionary<string, string> map = doc.Root.Element("namespaces")!.Elements("namespace")
+                .ToDictionary(n => (string)n.Attribute("name")!, n => n.Element("category")!.Value);
+
+            foreach (MethodInfo method in ExportedNodes())
+            {
+                string ns = method.DeclaringType!.Namespace!;
+                Assert.True(map.TryGetValue(ns, out string? category), "Namespace not mapped in customization XML: " + ns);
+                Assert.Equal("Navisworks", category);
+            }
+        }
+
+        [Fact]
+        public void SharedTypes_AreHiddenFromDynamoLibrary()
+        {
+            Type[] shared =
+            {
+                typeof(NavisSession),
+                typeof(ModelItemRef),
+                typeof(PropertyItem),
+                typeof(SelectionSetInfo),
+                typeof(SelectionSetResult)
+            };
+
+            foreach (Type type in shared)
+            {
+                var attribute = type.GetCustomAttribute<Autodesk.DesignScript.Runtime.IsVisibleInDynamoLibraryAttribute>();
+                Assert.True(attribute != null, type.Name + " must be marked [IsVisibleInDynamoLibrary(false)].");
+                Assert.False(attribute!.Visible, type.Name + " should be hidden from the Dynamo library.");
+            }
+        }
+
+        [Fact]
         public void OptionalParameters_DeclareDefaults()
         {
             foreach (MethodInfo method in ExportedNodes())

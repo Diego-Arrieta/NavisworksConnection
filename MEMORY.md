@@ -26,11 +26,21 @@
 - Navisworks 2026 UI here is Spanish: category "Item" displays as "Elemento", "Name" as "Tipo".
 - Dynamo package name is `Navisworks` (folder in packages = `Navisworks`). Node classes live in area
   sub-namespaces `NavisworksConnection.Client.<Area>` (Session, Document, Selection, FindItems,
-  Properties, SelectionSets); DynamoCustomization maps each namespace to category `Navisworks.<Area>`
-  (dot = nested category → root `Navisworks` with one folder per area). ZeroTouch FunctionSignature
-  is therefore `NavisworksConnection.Client.<Area>.<Class>.<Method>@...` (e.g.
+  Properties, SelectionSets). ZeroTouch FunctionSignature is therefore
+  `NavisworksConnection.Client.<Area>.<Class>.<Method>@...` (e.g.
   `NavisworksConnection.Client.Document.Document.Info@NavisworksConnection.Client.NavisSession`).
-  Shared types (NavisSession, ModelItemRef, PropertyItem, SelectionSetInfo/Result) stay in the root namespace.
+- Library customization (from Dynamo source `LibraryCustomization.cs`): Dynamo reads
+  `{assembly file name}_DynamoCustomization.xml` NEXT TO THE DLL (`bin\NavisworksConnection.Client_DynamoCustomization.xml`);
+  a file in `extra\` or with the package name is ignored. The XML maps every node namespace to the
+  single root category `Navisworks`; Dynamo 3.7 groups by category then by CLASS NAME, so the folders
+  (Session, Document, …) come from the class names. Mapping to `Navisworks.<Area>` produced a
+  duplicated name (SelectionSets > SelectionSets); mapping the root namespace created a second
+  `NavisworksConnection > Client` tree.
+- Shared types (NavisSession, ModelItemRef, PropertyItem, SelectionSetInfo/Result) stay in the root
+  namespace and are marked `[IsVisibleInDynamoLibrary(false)]`; `DynamoVisualProgramming.DynamoServices`
+  2.19.5 is a compile-only PackageReference (`ExcludeAssets="runtime"`, never copied/shipped).
+- Library icons come from satellite assemblies `{Assembly}.customization.dll` next to the DLL (not used yet).
+- DynamoNTS has the same latent issue: its `*_DynamoCustomization.xml` is only in `extra\`.
 
 ## Pitfalls
 

@@ -1,5 +1,6 @@
 #nullable enable
 using System;
+using Autodesk.DesignScript.Runtime;
 using NavisworksConnection.Client.Core;
 
 namespace NavisworksConnection.Client
@@ -8,6 +9,7 @@ namespace NavisworksConnection.Client
     /// Handle to a running Navisworks session. Created by <see cref="NavisworksConnection.Client.Session.Session.Connect(string)"/>
     /// and passed to every other Navisworks Connection node.
     /// </summary>
+    [IsVisibleInDynamoLibrary(false)]
     public sealed class NavisSession
     {
         internal NavisSession(ConnectionClient client)

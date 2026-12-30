@@ -11,6 +11,8 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <!-- Provides Autodesk.DesignScript.Runtime.IsVisibleInDynamoLibraryAttribute for the visibility tests. -->
+    <PackageReference Include="DynamoVisualProgramming.DynamoServices" Version="2.19.5.8116" />
     <PackageReference Include="xunit" Version="2.9.2" />
     <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>

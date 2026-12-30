@@ -14,7 +14,7 @@
     "navisworks connection"
   ],
   "dependencies": [],
-  "contents": "ZeroTouch library (NavisworksConnection.Client) that talks to the Navisworks Connection add-in for Navisworks Manage/Simulate 2026. Categories: Navisworks.Session, Navisworks.Document, Navisworks.Selection, Navisworks.FindItems, Navisworks.Properties, Navisworks.SelectionSets.",
+  "contents": "ZeroTouch library (NavisworksConnection.Client) that talks to the Navisworks Connection add-in for Navisworks Manage/Simulate 2026. Library root Navisworks with folders Session, Document, Selection, FindItems, Properties and SelectionSets.",
   "engine_version": "3.7.0.11777",
   "engine": "dynamo",
   "engine_metadata": "",

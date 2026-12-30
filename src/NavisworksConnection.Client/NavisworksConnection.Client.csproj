@@ -15,7 +15,14 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="NavisworksConnection_DynamoCustomization.xml" CopyToOutputDirectory="Never" />
+    <!-- Compile-time only: provides [IsVisibleInDynamoLibrary(false)] to hide shared types from the library.
+         The DynamoServices assembly is always supplied by the Dynamo host; never ship or copy it. -->
+    <PackageReference Include="DynamoVisualProgramming.DynamoServices" Version="2.19.5.8116" ExcludeAssets="runtime" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Dynamo resolves library customization as {assembly file name}_DynamoCustomization.xml NEXT TO THE DLL (bin\). -->
+    <None Include="NavisworksConnection.Client_DynamoCustomization.xml" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <!-- Stages the Dynamo package (pkg.json + bin + extra) into artifacts/NavisworksConnection. -->
@@ -35,7 +42,10 @@
     </ItemGroup>
     <Copy SourceFiles="@(PackageBinary)" DestinationFolder="$(PackageDir)bin" SkipUnchangedFiles="true" />
     <Copy SourceFiles="$(RepoRoot)package\pkg.json" DestinationFolder="$(PackageDir)" SkipUnchangedFiles="true" />
-    <Copy SourceFiles="$(MSBuildThisFileDirectory)NavisworksConnection_DynamoCustomization.xml" DestinationFolder="$(PackageDir)extra" SkipUnchangedFiles="true" />
+    <!-- Dynamo only reads {assembly}_DynamoCustomization.xml from the DLL folder (bin\); extra\ keeps a copy for reference.
+         The customization XML is already in $(OutputPath) via CopyToOutputDirectory. -->
+    <Copy SourceFiles="$(OutputPath)NavisworksConnection.Client_DynamoCustomization.xml" DestinationFolder="$(PackageDir)bin" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)NavisworksConnection.Client_DynamoCustomization.xml" DestinationFolder="$(PackageDir)extra" SkipUnchangedFiles="true" />
   </Target>
 
 </Project>

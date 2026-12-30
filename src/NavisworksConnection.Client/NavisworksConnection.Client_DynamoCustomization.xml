@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<doc>
+  <assembly>
+    <name>NavisworksConnection.Client</name>
+  </assembly>
+  <namespaces>
+    <!--
+      Every node namespace maps to the package root category "Navisworks".
+      Dynamo's library groups ZeroTouch nodes by category and then by class name, so the
+      per-area folders (Session, Document, Selection, FindItems, Properties, SelectionSets)
+      come from the node class names and are not repeated as sub-categories.
+    -->
+    <namespace name="NavisworksConnection.Client">
+      <category>Navisworks</category>
+    </namespace>
+    <namespace name="NavisworksConnection.Client.Session">
+      <category>Navisworks</category>
+    </namespace>
+    <namespace name="NavisworksConnection.Client.Document">
+      <category>Navisworks</category>
+    </namespace>
+    <namespace name="NavisworksConnection.Client.Selection">
+      <category>Navisworks</category>
+    </namespace>
+    <namespace name="NavisworksConnection.Client.FindItems">
+      <category>Navisworks</category>
+    </namespace>
+    <namespace name="NavisworksConnection.Client.Properties">
+      <category>Navisworks</category>
+    </namespace>
+    <namespace name="NavisworksConnection.Client.SelectionSets">
+      <category>Navisworks</category>
+    </namespace>
+  </namespaces>
+</doc>

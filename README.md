@@ -17,6 +17,16 @@ Navisworks
 └── SelectionSets SelectionSets.Create · SelectionSets.List
 ```
 
+How the library layout is produced:
+
+- `bin/NavisworksConnection.Client_DynamoCustomization.xml` — Dynamo resolves library customization as
+  `{assembly file name}_DynamoCustomization.xml` **next to the DLL** (not in `extra/`). It maps every
+  node namespace to the root category `Navisworks`; Dynamo groups nodes by category and then by class
+  name, so the folders (Session, Document, …) come from the node class names.
+- Shared types (`NavisSession`, `ModelItemRef`, `PropertyItem`, `SelectionSetInfo`, `SelectionSetResult`)
+  are marked `[IsVisibleInDynamoLibrary(false)]` so they do not appear as nodes in the library.
+- On the canvas, nodes keep the `Class.Method` title (`Document.Info`, `SelectionSets.Create`, …).
+
 **Status: F1 (spike) complete and verified against Navisworks Manage 2026.3.** See
 [Roadmap](#roadmap) for the remaining phases.
 
