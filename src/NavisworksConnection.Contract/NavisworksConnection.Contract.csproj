@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <RootNamespace>NavisworksConnection.Contract</RootNamespace>
+    <AssemblyName>NavisworksConnection.Contract</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>Shared protocol, DTOs and framing for NavisworksConnection (plugin and Dynamo client).</Description>
+  </PropertyGroup>
+
+</Project>

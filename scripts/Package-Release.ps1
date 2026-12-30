@@ -1,8 +1,8 @@
 <#
 .SYNOPSIS
-    Builds NavisBridge in Release mode and creates the release ZIPs:
-      artifacts\NavisworksBridge-v<Version>.zip   Dynamo package (unzip into a Dynamo packages folder)
-      artifacts\NavisBridge-Addin-v<Version>.zip  Navisworks 2026 add-in bundle (unzip into ApplicationPlugins)
+    Builds NavisworksConnection in Release mode and creates the release ZIPs:
+      artifacts\NavisworksConnection-v<Version>.zip   Dynamo package (unzip into a Dynamo packages folder)
+      artifacts\NavisworksConnection-Addin-v<Version>.zip  Navisworks 2026 add-in bundle (unzip into ApplicationPlugins)
 .PARAMETER Version
     Version string embedded in the ZIP filenames. Default: 0.1.0.
 .PARAMETER SkipBuild
@@ -18,19 +18,19 @@ $ErrorActionPreference = "Stop"
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $artifactRoot = Join-Path $repoRoot "artifacts"
-$packageDir = Join-Path $artifactRoot "NavisworksBridge"
-$pluginOut = Join-Path $repoRoot "src\NavisBridge.Plugin\bin\Release\net48"
-$bundleDir = Join-Path $artifactRoot "NavisBridge.bundle"
-$packageZip = Join-Path $artifactRoot "NavisworksBridge-v$Version.zip"
-$addinZip = Join-Path $artifactRoot "NavisBridge-Addin-v$Version.zip"
+$packageDir = Join-Path $artifactRoot "NavisworksConnection"
+$pluginOut = Join-Path $repoRoot "src\NavisworksConnection.Plugin\bin\Release\net48"
+$bundleDir = Join-Path $artifactRoot "NavisworksConnection.bundle"
+$packageZip = Join-Path $artifactRoot "NavisworksConnection-v$Version.zip"
+$addinZip = Join-Path $artifactRoot "NavisworksConnection-Addin-v$Version.zip"
 
 if (-not $SkipBuild) {
-    Write-Host "Building NavisBridge client + tests (Release)..." -ForegroundColor Cyan
-    & dotnet build (Join-Path $repoRoot "NavisBridge.CI.slnf") -c Release
+    Write-Host "Building NavisworksConnection client + tests (Release)..." -ForegroundColor Cyan
+    & dotnet build (Join-Path $repoRoot "NavisworksConnection.CI.slnf") -c Release
     if ($LASTEXITCODE -ne 0) { throw "Client build failed with exit code $LASTEXITCODE." }
 
-    Write-Host "Building NavisBridge plugin (Release, net48)..." -ForegroundColor Cyan
-    & dotnet build (Join-Path $repoRoot "src\NavisBridge.Plugin\NavisBridge.Plugin.csproj") -c Release
+    Write-Host "Building NavisworksConnection plugin (Release, net48)..." -ForegroundColor Cyan
+    & dotnet build (Join-Path $repoRoot "src\NavisworksConnection.Plugin\NavisworksConnection.Plugin.csproj") -c Release
     if ($LASTEXITCODE -ne 0) { throw "Plugin build failed with exit code $LASTEXITCODE (Navisworks 2026 must be installed)." }
 }
 
@@ -66,10 +66,10 @@ function New-ZipFromFolder([string]$zipPath, [string]$sourceFolder, [string]$ent
     }
 }
 
-# 1) Dynamo package ZIP: "Navisworks Bridge/" folder with pkg.json, bin\ and extra\.
-New-ZipFromFolder -zipPath $packageZip -sourceFolder $packageDir -entryRoot "Navisworks Bridge"
+# 1) Dynamo package ZIP: "Navisworks Connection/" folder with pkg.json, bin\ and extra\.
+New-ZipFromFolder -zipPath $packageZip -sourceFolder $packageDir -entryRoot "Navisworks Connection"
 
-# 2) Navisworks add-in bundle ZIP: "NavisBridge.bundle/" (per-user ApplicationPlugins bundle).
+# 2) Navisworks add-in bundle ZIP: "NavisworksConnection.bundle/" (per-user ApplicationPlugins bundle).
 if (Test-Path $bundleDir) { Remove-Item -Path $bundleDir -Recurse -Force }
 $bundleBin = Join-Path $bundleDir "Contents\2026"
 New-Item -ItemType Directory -Force -Path $bundleBin | Out-Null
@@ -81,10 +81,10 @@ $manifest = $manifest -creplace 'FriendlyVersion="[^"]+"', "FriendlyVersion=`"$V
 $manifest = $manifest -creplace 'AppType="ManagedPlugin" Version="[^"]+"', "AppType=`"ManagedPlugin`" Version=`"$Version`""
 [System.IO.File]::WriteAllText((Join-Path $bundleDir "PackageContents.xml"), $manifest, (New-Object System.Text.UTF8Encoding($false)))
 
-Copy-Item (Join-Path $pluginOut "NavisBridge.Plugin.dll") $bundleBin -Force
-Copy-Item (Join-Path $pluginOut "NavisBridge.Contract.dll") $bundleBin -Force
+Copy-Item (Join-Path $pluginOut "NavisworksConnection.Plugin.dll") $bundleBin -Force
+Copy-Item (Join-Path $pluginOut "NavisworksConnection.Contract.dll") $bundleBin -Force
 
-New-ZipFromFolder -zipPath $addinZip -sourceFolder $bundleDir -entryRoot "NavisBridge.bundle"
+New-ZipFromFolder -zipPath $addinZip -sourceFolder $bundleDir -entryRoot "NavisworksConnection.bundle"
 
 Write-Host "Created Dynamo package: $packageZip" -ForegroundColor Green
 Write-Host "Created Navisworks add-in: $addinZip" -ForegroundColor Green

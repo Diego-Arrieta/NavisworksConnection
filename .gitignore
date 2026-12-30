@@ -10,7 +10,7 @@ x86/
 artifacts/
 
 # Local developer configuration (points to your own Navisworks installation)
-NavisBridge.local.props
+NavisworksConnection.local.props
 
 # Never commit Autodesk binaries (Navisworks DLLs are provided by the local installation)
 Autodesk.Navisworks*.dll

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <RootNamespace>NavisworksConnection.Client.Core</RootNamespace>
+    <AssemblyName>NavisworksConnection.Client.Core</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>Transport and session discovery for the NavisworksConnection Dynamo client (netstandard2.0: loads in Dynamo 2.x, 3.x and 4.x).</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NavisworksConnection.Contract\NavisworksConnection.Contract.csproj" />
+  </ItemGroup>
+
+</Project>

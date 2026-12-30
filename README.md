@@ -1,8 +1,8 @@
-# NavisBridge — Dynamo for Navisworks 2026
+# Navisworks Connection — Dynamo for Navisworks 2026
 
 Dynamo nodes for Autodesk Navisworks Manage/Simulate 2026. A small add-in inside Navisworks
 exposes the Navisworks .NET API over a local named pipe; a netstandard2.0 Dynamo package
-(`Navisworks Bridge`) talks to it from Dynamo Sandbox 2.x/3.x/4.x, Dynamo for Revit and Dynamo
+(`Navisworks Connection`) talks to it from Dynamo Sandbox 2.x/3.x/4.x, Dynamo for Revit and Dynamo
 for Civil 3D.
 
 **Status: F1 (spike) complete and verified against Navisworks Manage 2026.3.** See
@@ -10,19 +10,19 @@ for Civil 3D.
 
 ## Quick install (v0.1.0 release ZIPs)
 
-Download the two ZIPs from the [Releases](https://github.com/Diego-Arrieta/NavisBridge/releases) page:
+Download the two ZIPs from the [Releases](https://github.com/Diego-Arrieta/NavisworksConnection/releases) page:
 
-1. **Dynamo package — `NavisworksBridge-v0.1.0.zip`**
-   Unzip it so that the `Navisworks Bridge` folder sits directly inside your Dynamo `packages`
+1. **Dynamo package — `NavisworksConnection-v0.1.0.zip`**
+   Unzip it so that the `Navisworks Connection` folder sits directly inside your Dynamo `packages`
    folder (`%AppData%\Dynamo\Dynamo Core\<version>\packages`, `...\Dynamo Revit\<version>\packages`,
    or `%AppData%\Autodesk\C3D <year>\Dynamo\<version>\packages`), or use Dynamo →
    **Packages → Install from file…**.
-2. **Navisworks add-in — `NavisBridge-Addin-v0.1.0.zip`**
-   Unzip `NavisBridge.bundle` into `%AppData%\Autodesk\ApplicationPlugins\` (per-user, no admin
+2. **Navisworks add-in — `NavisworksConnection-Addin-v0.1.0.zip`**
+   Unzip `NavisworksConnection.bundle` into `%AppData%\Autodesk\ApplicationPlugins\` (per-user, no admin
    rights) or `C:\ProgramData\Autodesk\ApplicationPlugins\` (all users).
-3. Open Navisworks 2026 with a model and start the bridge: click **NavisBridge** in the Add-ins
-   ribbon, or launch with `-ExecuteAddInPlugin "NavisBridge.Plugin.NAVB"`.
-4. Open Dynamo (3.x or 2.x), connect `Session.Connect` to the other NavisBridge nodes and run.
+3. Open Navisworks 2026 with a model and start the connection: click **Navisworks Connection** in the Add-ins
+   ribbon, or launch with `-ExecuteAddInPlugin "NavisworksConnection.Plugin.NWCN"`.
+4. Open Dynamo (3.x or 2.x), connect `Session.Connect` to the other Navisworks Connection nodes and run.
 
 > **Windows Tip:** if Windows flags the downloaded ZIP as coming from the internet, right-click
 > the ZIP → **Properties → Unblock** before extracting.
@@ -31,26 +31,26 @@ Release ZIPs are produced by `scripts\Package-Release.ps1` (builds, stages and z
 artifacts into `artifacts\`).
 
 ```
-Dynamo host (net48 / net8 / net10)            Navisworks 2026 (net48)
-┌──────────────────────────────┐   Named pipe  ┌──────────────────────────────┐
-│ Navisworks Bridge package    │   JSON frames │ NavisBridge add-in           │
-│  NavisBridge.Client.dll      │◀────────────▶│  pipe server + UI dispatcher │
-│  NavisBridge.Client.Core.dll │  session.json │  NavisBridge.Plugin.dll      │
-│  NavisBridge.Contract.dll    │  %AppData%    │  → Autodesk.Navisworks.Api   │
-└──────────────────────────────┘               └──────────────────────────────┘
+Dynamo host (net48 / net8 / net10)          Navisworks 2026 (net48)
+┌────────────────────────────────────┐      ┌──────────────────────────────────┐
+│ Navisworks Connection package      │ JSON │ Navisworks Connection add-in     │
+│  NavisworksConnection.Client.dll   │◀────▶│  pipe server + UI dispatcher     │
+│  NavisworksConnection.Client.Core  │ pipe │  NavisworksConnection.Plugin.dll │
+│  NavisworksConnection.Contract     │      │  → Autodesk.Navisworks.Api       │
+└────────────────────────────────────┘      └──────────────────────────────────┘
 ```
 
 ## Repository layout
 
 | Path | What it is |
 |---|---|
-| `src/NavisBridge.Contract` | netstandard2.0: wire protocol, DTOs, operation ids, framing (no dependencies) |
-| `src/NavisBridge.Client.Core` | netstandard2.0: pipe transport, session discovery, typed calls |
-| `src/NavisBridge.Client` | netstandard2.0: ZeroTouch Dynamo nodes (one assembly for Dynamo 2.x, 3.x and 4.x) |
-| `src/NavisBridge.Plugin` | net48: Navisworks add-in (pipe server, UI-thread dispatcher, operations, dock pane) |
-| `tests/NavisBridge.Tests` | xUnit: framing, client against a fake pipe server, node usability architecture tests |
+| `src/NavisworksConnection.Contract` | netstandard2.0: wire protocol, DTOs, operation ids, framing (no dependencies) |
+| `src/NavisworksConnection.Client.Core` | netstandard2.0: pipe transport, session discovery, typed calls |
+| `src/NavisworksConnection.Client` | netstandard2.0: ZeroTouch Dynamo nodes (one assembly for Dynamo 2.x, 3.x and 4.x) |
+| `src/NavisworksConnection.Plugin` | net48: Navisworks add-in (pipe server, UI-thread dispatcher, operations, dock pane) |
+| `tests/NavisworksConnection.Tests` | xUnit: framing, client against a fake pipe server, node usability architecture tests |
 | `package/pkg.json` | Dynamo package manifest |
-| `artifacts/NavisworksBridge` | staged package (generated by the build, git-ignored) |
+| `artifacts/NavisworksConnection` | staged package (generated by the build, git-ignored) |
 
 ## Requirements
 
@@ -65,7 +65,7 @@ Navisworks DLLs from a local installation through the MSBuild property `Naviswor
 (default `C:\Program Files\Autodesk\Navisworks Manage 2026\`). Override it in any of these ways:
 
 1. Environment variable `NavisworksDir`.
-2. A `NavisBridge.local.props` file at the repository root (git-ignored):
+2. A `NavisworksConnection.local.props` file at the repository root (git-ignored):
 
    ```xml
    <Project>
@@ -75,8 +75,8 @@ Navisworks DLLs from a local installation through the MSBuild property `Naviswor
    </Project>
    ```
 
-   Start from `NavisBridge.local.props.example`.
-3. Command line: `dotnet build src\NavisBridge.Plugin -p:NavisworksDir="D:\...\Navisworks Manage 2026\"`.
+   Start from `NavisworksConnection.local.props.example`.
+3. Command line: `dotnet build src\NavisworksConnection.Plugin -p:NavisworksDir="D:\...\Navisworks Manage 2026\"`.
 
 If the folder does not contain `Autodesk.Navisworks.Api.dll`, the build stops with an
 actionable error.
@@ -85,11 +85,11 @@ actionable error.
 
 ```powershell
 # Everything that does not need Navisworks (also what CI builds):
-dotnet build NavisBridge.CI.slnf -c Release
-dotnet test  NavisBridge.CI.slnf -c Release
+dotnet build NavisworksConnection.CI.slnf -c Release
+dotnet test  NavisworksConnection.CI.slnf -c Release
 
 # The plugin (needs a local Navisworks 2026 installation):
-dotnet build src\NavisBridge.Plugin\NavisBridge.Plugin.csproj -c Release
+dotnet build src\NavisworksConnection.Plugin\NavisworksConnection.Plugin.csproj -c Release
 ```
 
 ### Install the plugin locally
@@ -97,37 +97,37 @@ dotnet build src\NavisBridge.Plugin\NavisBridge.Plugin.csproj -c Release
 Option A — per-user bundle (no administrator rights):
 
 ```powershell
-$bin = "$env:APPDATA\Autodesk\ApplicationPlugins\NavisBridge.bundle\Contents\2026"
+$bin = "$env:APPDATA\Autodesk\ApplicationPlugins\NavisworksConnection.bundle\Contents\2026"
 New-Item -ItemType Directory -Force -Path $bin | Out-Null
-Copy-Item src\NavisBridge.Plugin\bin\Release\net48\NavisBridge.Plugin.dll $bin -Force
-Copy-Item src\NavisBridge.Plugin\bin\Release\net48\NavisBridge.Contract.dll $bin -Force
+Copy-Item src\NavisworksConnection.Plugin\bin\Release\net48\NavisworksConnection.Plugin.dll $bin -Force
+Copy-Item src\NavisworksConnection.Plugin\bin\Release\net48\NavisworksConnection.Contract.dll $bin -Force
 # PackageContents.xml as shown in docs/package-contents.xml
 ```
 
 Option B — machine `Plugins` folder (needs write access to Program Files):
 
 ```powershell
-dotnet build src\NavisBridge.Plugin -c Release -p:DeployToNavisworks=true
-# copies to <NavisworksDir>Plugins\NavisBridge\
+dotnet build src\NavisworksConnection.Plugin -c Release -p:DeployToNavisworks=true
+# copies to <NavisworksDir>Plugins\NavisworksConnection\
 ```
 
-### Start the bridge in Navisworks
+### Start the connection in Navisworks
 
 Open Navisworks 2026 with a model, then either:
 
-- click **NavisBridge** in the Add-ins ribbon, or open the **NavisBridge** dock pane, or
+- click **Navisworks Connection** in the Add-ins ribbon, or open the **Navisworks Connection** dock pane, or
 - launch with the command line switch:
 
   ```text
-  Roamer.exe -OpenFile "model.nwd" -ExecuteAddInPlugin "NavisBridge.Plugin.NAVB"
+  Roamer.exe -OpenFile "model.nwd" -ExecuteAddInPlugin "NavisworksConnection.Plugin.NWCN"
   ```
 
-The dock pane shows `Bridge: running`, the pipe name and the operations served. The plugin
-publishes `%AppData%\NavisBridge\sessions\{pid}.json` (pipe name + per-session token).
+The dock pane shows `Connection: running`, the pipe name and the operations served. The plugin
+publishes `%AppData%\NavisworksConnection\sessions\{pid}.json` (pipe name + per-session token).
 
 ### Install the Dynamo package
 
-The build stages the package in `artifacts\NavisworksBridge` (`pkg.json`, `bin\`, `extra\`).
+The build stages the package in `artifacts\NavisworksConnection` (`pkg.json`, `bin\`, `extra\`).
 For local testing copy that folder to `%AppData%\Dynamo\Dynamo Core\<version>\packages\`
 (or `...\Dynamo Revit\<version>\packages\`) and restart Dynamo; for distribution use
 `Packages → Install from file…` or publish it to the Package Manager.
@@ -144,11 +144,11 @@ https://github.com/DynamoDS/Dynamo/releases/download/v3.7.0/DynamoCoreRuntime3.7
 
 Dynamo Sandbox reads packages from `%AppData%\Dynamo\Dynamo Core\3.7\packages\` (the same folder
 used by this repository's local install). Run the F1 sample graph headless while Navisworks is
-open with the bridge started:
+open with the connection started:
 
 ```powershell
 # Navisworks side (in another shell or started from the GUI):
-#   Roamer.exe -OpenFile "model.nwd" -ExecuteAddInPlugin "NavisBridge.Plugin.NAVB"
+#   Roamer.exe -OpenFile "model.nwd" -ExecuteAddInPlugin "NavisworksConnection.Plugin.NWCN"
 DynamoCLI.exe -o samples\F1_Connect_And_Info.dyn -v verbose.xml
 ```
 
@@ -161,7 +161,7 @@ regenerates the `.dyn` file.
 | Node | What it does |
 |---|---|
 | `Session.Connect(titleFilter = "")` | Connects to the running Navisworks session (optional filter when several are open). |
-| `Session.List()` | Lists the sessions with the bridge active (`pid: document`). |
+| `Session.List()` | Lists the sessions with the connection active (`pid: document`). |
 | `Document.Info(session)` | Title, file name, units, model count, model names and document stamp. |
 | `Selection.Current(session)` | Items currently selected in Navisworks. |
 | `FindItems.ByProperty(session, category, property, value, ignoreCase = true)` | Find Items equivalent. Uses the names shown in the Properties panel; internal names are accepted as fallback. |
@@ -181,14 +181,14 @@ regenerates the `.dyn` file.
 - `SelectionSets.Create` twice: `Created` then `Updated` (no duplicates); `SelectionSets.List`
   shows the set.
 - **Dynamo 3.7.0.11575 (DynamoCoreRuntime 3.7.0, `DynamoCLI.exe`)**: package
-  `Navisworks Bridge 0.1.0` loaded, and `samples\F1_Connect_And_Info.dyn` evaluated against the
+  `Navisworks Connection 0.1.0` loaded, and `samples\F1_Connect_And_Info.dyn` evaluated against the
   live Navisworks session: `Session.Connect` → `Navisworks: gatehouse_pub.nwd`, `Document.Info` →
   dictionary with `Units: Millimeters`, `ModelCount: 1`, `Selection.Current` → selected item,
   `SelectionSets.List` → `glass [Selection Set]`.
 
 ## Tests and CI
 
-`dotnet test NavisBridge.CI.slnf` runs framing tests, client tests against an in-process fake
+`dotnet test NavisworksConnection.CI.slnf` runs framing tests, client tests against an in-process fake
 pipe server, and usability architecture tests (every exported node must have XML documentation,
 follow the `<Entity>.<Operation>` grammar, have a read counterpart for writes, avoid untyped
 `object` parameters, return a value and declare optional defaults). CI runs the same solution

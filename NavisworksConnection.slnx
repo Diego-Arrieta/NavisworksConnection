@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="src/NavisworksConnection.Contract/NavisworksConnection.Contract.csproj" />
+  <Project Path="src/NavisworksConnection.Client.Core/NavisworksConnection.Client.Core.csproj" />
+  <Project Path="src/NavisworksConnection.Client/NavisworksConnection.Client.csproj" />
+  <Project Path="src/NavisworksConnection.Plugin/NavisworksConnection.Plugin.csproj" />
+  <Project Path="tests/NavisworksConnection.Tests/NavisworksConnection.Tests.csproj" />
+</Solution>

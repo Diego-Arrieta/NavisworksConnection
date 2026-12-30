@@ -1,15 +1,15 @@
-# MEMORY.md — NavisBridge
+# MEMORY.md — NavisworksConnection
 
 ## Current state (F1 complete, 2026-12-30)
 
 - Repo scaffolded with Contract / Client.Core / Client (netstandard2.0) / Plugin (net48) / Tests (net10).
 - 8 nodes exported: Session.Connect, Session.List, Document.Info, Selection.Current,
   FindItems.ByProperty, Properties.Get, SelectionSets.Create, SelectionSets.List.
-- 18 tests pass; CI solution filter `NavisBridge.CI.slnf` builds 0 warnings; plugin builds against
+- 18 tests pass; CI solution filter `NavisworksConnection.CI.slnf` builds 0 warnings; plugin builds against
   Navisworks Manage 2026.3 (API 23.3.1460.83, Newtonsoft 13.0.3 shipped with Navisworks).
 - Verified end-to-end on real Navisworks 2026.3 GUI (gatehouse_pub.nwd): see README "Verified".
 - Verified in Dynamo 3.7.0.11575 (Dynamo Sandbox 3.7.0, `DynamoCLI.exe`): package loaded from
-  `%AppData%\Dynamo\Dynamo Core\3.7\packages\Navisworks Bridge` and `samples\F1_Connect_And_Info.dyn`
+  `%AppData%\Dynamo\Dynamo Core\3.7\packages\Navisworks Connection` and `samples\F1_Connect_And_Info.dyn`
   evaluated against the live Navisworks session. Sandbox extracted at `C:\Users\User\tools\DynamoSandbox3.7`.
 
 ## Key decisions
@@ -27,13 +27,13 @@
 
 ## Pitfalls
 
-- `-ExecuteAddInPlugin "NavisBridge.Plugin.NAVB"` works on the Roamer command line (plugin id =
-  `<PluginName>.<DeveloperId>`); the dock pane is created by the add-in and auto-starts the bridge.
-- Bundle manifests: UTF-8 **without BOM** (`%AppData%\Autodesk\ApplicationPlugins\NavisBridge.bundle`,
+- `-ExecuteAddInPlugin "NavisworksConnection.Plugin.NWCN"` works on the Roamer command line (plugin id =
+  `<PluginName>.<DeveloperId>`); the dock pane is created by the add-in and auto-starts the connection.
+- Bundle manifests: UTF-8 **without BOM** (`%AppData%\Autodesk\ApplicationPlugins\NavisworksConnection.bundle`,
   `Contents\2026\...`, `SeriesMin/Max="Nw23"`).
 - `UiDispatcher` must capture the UI dispatcher from the UI thread (AddInPlugin.Execute /
   DockPanePlugin.CreateControlPane). Automated (`NavisworksApplication`) mode has no pumping
   dispatcher, so use the GUI + command line switch for smoke tests.
 - Shell-launched Roamer.exe dies when the launching shell command ends: keep launch + checks in
   one script, or use a persistent session.
-- `BridgeRuntime.EnsureStarted` must tolerate a null/not-ready `Application.ActiveDocument`.
+- `ConnectionRuntime.EnsureStarted` must tolerate a null/not-ready `Application.ActiveDocument`.

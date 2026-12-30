@@ -18,7 +18,7 @@ jobs:
       # Builds and tests everything that does not need a Navisworks installation
       # (Contract, Client.Core, Client and Tests). The plugin is built locally.
       - name: Build (CI solution filter)
-        run: dotnet build NavisBridge.CI.slnf -c Release
+        run: dotnet build NavisworksConnection.CI.slnf -c Release
 
       - name: Test
-        run: dotnet test NavisBridge.CI.slnf -c Release --no-build
+        run: dotnet test NavisworksConnection.CI.slnf -c Release --no-build

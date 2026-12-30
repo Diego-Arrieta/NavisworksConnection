@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <RootNamespace>NavisworksConnection.Client</RootNamespace>
+    <AssemblyName>NavisworksConnection.Client</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>ZeroTouch Dynamo nodes for Autodesk Navisworks 2026. Single netstandard2.0 build: loads in Dynamo 2.x (net48), 3.x (net8) and 4.x (net10) hosts.</Description>
+    <!-- netstandard2.0 + nullable produces CS8632-free code because #nullable is enabled per file. -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NavisworksConnection.Client.Core\NavisworksConnection.Client.Core.csproj" />
+    <ProjectReference Include="..\NavisworksConnection.Contract\NavisworksConnection.Contract.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="NavisworksConnection_DynamoCustomization.xml" CopyToOutputDirectory="Never" />
+  </ItemGroup>
+
+  <!-- Stages the Dynamo package (pkg.json + bin + extra) into artifacts/NavisworksConnection. -->
+  <PropertyGroup>
+    <RepoRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\'))</RepoRoot>
+    <PackageDir>$(RepoRoot)artifacts\NavisworksConnection\</PackageDir>
+  </PropertyGroup>
+
+  <Target Name="StageDynamoPackage" AfterTargets="Build">
+    <ItemGroup>
+      <PackageBinary Include="$(OutputPath)NavisworksConnection.Client.dll" />
+      <PackageBinary Include="$(OutputPath)NavisworksConnection.Client.xml" />
+      <PackageBinary Include="$(OutputPath)NavisworksConnection.Client.Core.dll" />
+      <PackageBinary Include="$(OutputPath)NavisworksConnection.Client.Core.xml" />
+      <PackageBinary Include="$(OutputPath)NavisworksConnection.Contract.dll" />
+      <PackageBinary Include="$(OutputPath)NavisworksConnection.Contract.xml" />
+    </ItemGroup>
+    <Copy SourceFiles="@(PackageBinary)" DestinationFolder="$(PackageDir)bin" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(RepoRoot)package\pkg.json" DestinationFolder="$(PackageDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)NavisworksConnection_DynamoCustomization.xml" DestinationFolder="$(PackageDir)extra" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>
